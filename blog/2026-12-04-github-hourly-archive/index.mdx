@@ -1,0 +1,48 @@
+---
+title: GH Archive 漏采持续一年多，OpenDigger 开放兼容的 GitHub 小时归档
+description: OpenDigger 提供自 2026 年 9 月 6 日起的 GitHub 公开事件小时归档，兼容 GH Archive 的文件格式，并附有可用于校验的清单。
+authors: [zsy]
+date: 2026-12-04
+slug: 2026-12-04-github-hourly-archive
+image: /img/blogs/github-hourly-archive/cover.png
+---
+
+自 2025 年 5 月下旬起，社区陆续发现 [GH Archive](https://www.gharchive.org/) 的 GitHub 事件记录明显减少，部分依赖它的项目也出现了统计偏低的问题。OpenDigger 从 2026 年 9 月 6 日（UTC）起独立归档 GitHub 公开事件，沿用 GH Archive 的小时文件格式。2026 年 11 月，这些归档文件在全球累计下载约 100 万次。
+
+{/* truncate */}
+
+![OpenDigger 开放 GitHub 归档日志](/img/blogs/github-hourly-archive/cover.png)
+
+## GH Archive 的数据缺口如何影响下游
+
+GH Archive 自 2011 年起按小时归档 GitHub 上的 Push、Issue、PR 和 Star 等公开事件，也提供 BigQuery 公共数据集。[OSSInsight](https://ossinsight.io/blog/why-we-choose-tidb-to-support-ossinsight) 用它积累历史事件，为仓库和开发者提供数据看板和分析。OSSInsight 于 2026 年 12 月 4 日停止在线分析服务，网站保留为只读档案。它的[关停公告](https://ossinsight.io/blog/ossinsight-is-shutting-down) 也将 GH Archive 列为获取原始事件的入口。
+
+同一份归档还支撑着 [CNCF DevStats](https://devstats.cncf.io/) 的项目协作统计、[ecosyste.ms Timeline](https://github.com/ecosyste-ms/timeline) 的仓库事件时间线，以及 [OpenDigger 的 GitHub 历史数据](/docs/user-docs/data-sources/github)。小时文件能正常下载，里面的事件仍可能少计。社区记录了几个可供核查的例子。
+
+- [2025 年 5 月下旬的事件量下降](https://github.com/igrigorik/gharchive.org/issues/310)。有用户发现，5 月 23 日以后，归档大小和每日事件数较前一个月明显下降。
+- [Star 事件持续少计](https://github.com/igrigorik/gharchive.org/issues/320)。有用户将两个仓库的 Stargazers API 数据与归档中的 `WatchEvent` 对照，发现差距从 2025 年 6 月起扩大，2026 年初又进一步拉大。
+- [2026 年 10 月下旬的小时数据缺失](https://github.com/igrigorik/gharchive.org/issues/326)。DevStats 维护者发现多个归档文件只有几千条记录，并在 GitHub API 中找到归档遗漏的公开活动。
+
+漏采会影响实际的社区工作。Kubernetes 社区在整理指导委员会选举的活跃贡献者名单时，发现达到贡献门槛的人数明显减少，并在 [DevStats 的数据缺失讨论](https://github.com/cncf/devstats/issues/147) 中指出了归档问题。DevStats 随后在网站上提醒用户，部分贡献统计可能偏低。一条 Star 曲线突然变平时，可以先核查对应时段的采集覆盖情况，再判断项目热度是否发生了变化。
+
+## 下载 OpenDigger 的 GitHub 小时归档
+
+[OpenDigger 的小时归档](https://github.com/igrigorik/gharchive.org/issues/323) 从 2026 年 9 月 6 日（UTC）起提供。已有下载脚本只需将域名换成 `gharchive.open-digger.net`，继续使用 `YYYY-MM-DD-H.json.gz` 路径，其中小时按 UTC 计算。可以从[小时归档示例](https://gharchive.open-digger.net/2026-09-06-2.json.gz) 开始，同一小时的[清单](https://gharchive.open-digger.net/2026-09-06-2.manifest.json) 列出了事件总数、逐分钟计数和 SHA-256 校验值。
+
+以 2026 年 10 月 27 日 12 时（UTC）为例，[GH Archive 的小时文件](https://data.gharchive.org/2026-10-27-12.json.gz) 收录了约 2,900 条记录，[OpenDigger 同一小时的清单](https://gharchive.open-digger.net/2026-10-27-12.manifest.json) 记录了 657,658 条。采集器根据连续两次 API 响应的重叠程度动态调整轮询间隔。由于 [GitHub Events API](https://docs.github.com/en/rest/activity/events) 返回的事件窗口有限，做跨月或跨年分析时，仍应按时段和事件类型核对覆盖情况。
+
+根据 OpenDigger 的下载统计，2026 年 11 月，小时归档文件在全球下载约 **100 万次**，请求 IP 归属地覆盖美国、日本、德国、韩国、新加坡等十余个国家。同月，[预计算指标文件](/docs/user-docs/metrics/metrics-usage-guide) 下载约 **291 万次**，比 8 月的 83 万次增加约 208 万次，增幅约 **251%**。部分此前用 GH Archive 自行分析仓库的用户改用了这些指标文件。
+
+![2026 年 OpenDigger 指标文件月下载量。1 月 52 万次，8 月 83 万次，9 月 134 万次，10 月 182 万次，11 月 291 万次。](/img/blogs/github-hourly-archive/metric-downloads.png)
+
+## 从 GitHub 事件到跨平台开源指标
+
+[OpenDigger](https://github.com/X-lab2017/open-digger) 是 X-lab 发起的开源数据分析与指标生产项目。仓库活跃度、Issue 和 PR 统计、OpenRank 等指标都以 JSON 发布。例如，可以把 [OpenDigger 仓库的 `openrank.json`](https://oss.open-digger.cn/github/X-lab2017/open-digger/openrank.json) 用于绘制项目影响力趋势。[OpenRank 算法](/blog/2025-08-09-openrank-introduction) 通过开发者与项目的协作关系度量影响力，也可基于项目内部的 Issue、PR 等协作度量开发者贡献。
+
+[OpenDigger 的数据来源](/blog/2025-08-09-openrank-introduction#opendigger) 涵盖 GitHub、GitLab、Gitee、AtomGit 等代码托管平台，也纳入 Maven、PyPI、npm 等软件包生态数据，以及[社区维护的项目标签](/docs/user-docs/label-data)。以[开源之夏 2025](/blog/2026-01-25-ospp-2025-analysis) 为例，结项项目中有 86 个托管在 Gitee，30 个托管在 AtomGit。纳入这些平台后，可以更完整地看到开发者在哪里协作。
+
+[OpenShare](https://open-share.cn/) 将跨平台贡献度量用于开发者回馈。它结合 GitHub、GitLab、Gitee、AtomGit 和 Hugging Face 等平台的贡献数据，探索如何依据 OpenRank 发放可兑换云资源或大模型用量的积分。OpenShare 也使用 OpenDigger 的指标文件提供领域榜单和项目、开发者看板。
+
+感谢 OSSInsight 和 GH Archive 团队长期维护开源数据工具。如果你用 OpenDigger 的小时归档或指标文件做研究、搭建看板，欢迎到 [OpenDigger Issues](https://github.com/X-lab2017/open-digger/issues) 分享用法。发现可疑的缺口时，也欢迎附上 UTC 时间范围和事件类型，方便一起复查。
+
+本文原刊于[源享智汇](https://mp.weixin.qq.com/s/GlzXV7d0fV4G57wFwboyGw)。

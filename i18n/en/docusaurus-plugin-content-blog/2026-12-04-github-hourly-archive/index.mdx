@@ -1,0 +1,50 @@
+---
+title: OpenDigger Offers a Compatible Hourly GitHub Archive After More Than a Year of GH Archive Gaps
+description: OpenDigger provides GH Archive-compatible hourly files of public GitHub events starting September 6, 2026, with manifests for verification.
+authors: [zsy]
+date: 2026-12-04
+slug: 2026-12-04-github-hourly-archive
+image: /img/blogs/github-hourly-archive/cover.png
+---
+
+Starting in late May 2025, developers noticed a steep drop in the GitHub events recorded by [GH Archive](https://www.gharchive.org/). Some projects that relied on the archive began reporting lower counts. OpenDigger has independently archived public GitHub events since September 6, 2026 (UTC), using the same hourly file format as GH Archive. In November 2026, these files were downloaded about one million times worldwide.
+
+{/* truncate */}
+
+![OpenDigger makes hourly GitHub archives publicly available](/img/blogs/github-hourly-archive/cover.png)
+
+## How gaps in GH Archive affect downstream projects
+
+GH Archive has packaged public GitHub activity, including pushes, issues, pull requests, and stars, into hourly files since 2011. It also makes the data available through a public BigQuery dataset. [OSSInsight](https://ossinsight.io/blog/why-we-choose-tidb-to-support-ossinsight) used the archive to collect historical events and build analytics for repositories and developers. OSSInsight retired its live analytics service on December 4, 2026, and its website now serves as a read-only archive. Its [shutdown announcement](https://ossinsight.io/blog/ossinsight-is-shutting-down) points readers to GH Archive for the underlying events.
+
+The same archive feeds project collaboration stats in [CNCF DevStats](https://devstats.cncf.io/), repository timelines in [ecosyste.ms Timeline](https://github.com/ecosyste-ms/timeline), and [OpenDigger’s historical GitHub data](/docs/user-docs/data-sources/github). An hourly file can download successfully and still be missing a large share of the events. The community has documented several examples.
+
+- [Daily event counts fell in late May 2025](https://github.com/igrigorik/gharchive.org/issues/310). A user reported that files became smaller and daily activity counts dropped sharply after May 23 compared with the previous month.
+- [Star events were persistently undercounted](https://github.com/igrigorik/gharchive.org/issues/320). A user compared the Stargazers API results for two repositories with archived `WatchEvent` records. The gap widened from June 2025 and grew again in early 2026.
+- [Hourly event counts fell again in late October 2026](https://github.com/igrigorik/gharchive.org/issues/326). A DevStats maintainer reported that several files contained only a few thousand records and found missing public activity in the GitHub API.
+
+The gaps affected work beyond reporting. When the Kubernetes community assembled a list of active contributors for its steering committee election, it found a sharp drop in the number of people meeting the contribution threshold. The community raised the problem in [DevStats’s missing-data discussion](https://github.com/cncf/devstats/issues/147), and DevStats added a notice that contribution counts may be too low. A suddenly flat star chart is another reason to check coverage before interpreting a change in a project’s popularity.
+
+## Download OpenDigger’s hourly GitHub archives
+
+[OpenDigger’s hourly archives](https://github.com/igrigorik/gharchive.org/issues/323) are available from September 6, 2026 (UTC). Existing download scripts can switch the hostname to `gharchive.open-digger.net` and keep the `YYYY-MM-DD-H.json.gz` path, with the hour in UTC. Try the [sample hourly file](https://gharchive.open-digger.net/2026-09-06-2.json.gz) and its [matching manifest](https://gharchive.open-digger.net/2026-09-06-2.manifest.json), which contains the total event count, per-minute counts, and a SHA-256 checksum.
+
+For October 27, 2026 at 12:00 UTC, the [GH Archive file](https://data.gharchive.org/2026-10-27-12.json.gz) contains about 2,900 records. The [OpenDigger manifest for the same hour](https://gharchive.open-digger.net/2026-10-27-12.manifest.json) records 657,658. OpenDigger adjusts its polling interval based on how much successive API responses overlap. The [GitHub Events API](https://docs.github.com/en/rest/activity/events) exposes a limited window of events, so check coverage by time period and event type when analyzing data across months or years.
+
+OpenDigger recorded about **one million hourly archive downloads** in November 2026. The requests came from IP addresses associated with more than ten countries, including the United States, Japan, Germany, South Korea, and Singapore. In the same month, downloads of [precomputed metric files](/docs/user-docs/metrics/metrics-usage-guide) reached **2.91 million**, up from 830,000 in August. That is an increase of about 2.08 million downloads, or **251%**. Some users who previously analyzed repositories using raw GH Archive events switched to these metric files.
+
+![Monthly downloads of OpenDigger metric files in 2026. January: 520,000. August: 830,000. September: 1.34 million. October: 1.82 million. November: 2.91 million.](/img/blogs/github-hourly-archive/metric-downloads.png)
+
+*The chart labels show downloads in units of 10,000.*
+
+## From GitHub events to cross-platform open source metrics
+
+[OpenDigger](https://github.com/X-lab2017/open-digger) is an open source data and analytics project started by X-lab. It publishes repository activity, issue and pull request statistics, and OpenRank as JSON. For example, you can use [the OpenDigger repository’s `openrank.json`](https://oss.open-digger.cn/github/X-lab2017/open-digger/openrank.json) to chart its influence over time. [OpenRank](/blog/2025-08-09-openrank-introduction) uses collaboration between projects and developers to measure influence and can also measure contributions within individual projects using activity such as issues and pull requests.
+
+[OpenDigger’s data sources](/blog/2025-08-09-openrank-introduction#opendigger) span code hosts such as GitHub, GitLab, Gitee, and AtomGit. They also include the Maven, PyPI, and npm package ecosystems and [community-maintained project labels](/docs/user-docs/label-data). Of the projects completed in [Open Source Promotion Plan 2025](/blog/2026-01-25-ospp-2025-analysis), 86 were hosted on Gitee and 30 on AtomGit. Accounting for these platforms gives a fuller picture of where developers collaborate.
+
+[OpenShare](https://open-share.cn/) uses cross-platform contribution data to explore ways for communities to reward developers. It combines activity from places such as GitHub, GitLab, Gitee, AtomGit, and Hugging Face, and explores using OpenRank to award points redeemable for cloud credits or model usage. It also uses OpenDigger’s metric files for rankings by field and for project and developer dashboards.
+
+Thanks to the OSSInsight and GH Archive teams for their years of work on open source data. If you use OpenDigger’s archives or metric files for research or dashboards, share your use case in [OpenDigger Issues](https://github.com/X-lab2017/open-digger/issues). If you find a possible gap, include the UTC time range and event type so others can reproduce it.
+
+This article was originally published in Chinese on [源享智汇](https://mp.weixin.qq.com/s/GlzXV7d0fV4G57wFwboyGw).

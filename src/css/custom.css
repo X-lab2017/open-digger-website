@@ -187,6 +187,27 @@ article {
   margin-right: auto;
 }
 
+@media (min-width: 997px) {
+  :is(.blog-list-page, .blog-tags-post-list-page) aside.col--3 > nav.thin-scrollbar {
+    margin-inline-end: calc(-1 * var(--ifm-spacing-horizontal));
+    padding-inline-end: var(--ifm-spacing-horizontal);
+    border-inline-end: 1px solid var(--ifm-toc-border-color);
+  }
+}
+
+:is(.blog-list-page, .blog-tags-post-list-page) article > header > h2 {
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  text-wrap: balance;
+}
+
+.plugin-blog aside.col--3 > nav.thin-scrollbar .clean-list a,
+.plugin-blog .navbar-sidebar__item + .navbar-sidebar__item .menu__link {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
 @media (min-width: 1440px) {
   .container {
     max-width: 90%;
