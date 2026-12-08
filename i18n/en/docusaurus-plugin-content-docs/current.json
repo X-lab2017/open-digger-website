@@ -32,9 +32,6 @@
   "sidebar.userDocSidebar.link.PolarDBDashboard": {
     "message": "PolarDB Dashboard"
   },
-  "sidebar.userDocSidebar.link.OpenAtomDashboard": {
-    "message": "OpenAtom Dashboard"
-  },
   "sidebar.developerDocSidebar.category.jupyter_notebook": {
     "message": "Jupyter Notebook"
   }

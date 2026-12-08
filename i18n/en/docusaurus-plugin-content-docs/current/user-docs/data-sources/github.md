@@ -2,13 +2,22 @@
 
 ## Data Source
 
-OpenDigger uses [GHArchive](https://www.gharchive.org/) as its data source, collecting global event log data from GitHub and using [ClickHouse](https://github.com/ClickHouse/ClickHouse) cloud service as the underlying data infrastructure.
+### OpenDigger GitHub Events Archive
 
-The code for data collection, cleaning, and database entry is not currently open sourced in the OpenDigger project and runs as a scheduled task every hour to import data into the database.
+OpenDigger independently collects public events from the [GitHub Events API](https://docs.github.com/en/rest/activity/events#list-public-events) and hosts hourly archives at `gharchive.open-digger.net`. Files are available starting September 6, 2026 (UTC) and can be downloaded without signing in. They follow GHArchive’s `YYYY-MM-DD-H.json.gz` naming convention, so existing downloaders can use the same paths with the OpenDigger host. Coverage depends on the public events available through GitHub’s API.
+
+- [Example hourly archive](https://gharchive.open-digger.net/2026-09-06-2.json.gz)
+- [Manifest for the same hour](https://gharchive.open-digger.net/2026-09-06-2.manifest.json), with event counts per minute and a SHA-256 checksum to verify the file.
+
+### GHArchive
+
+Before September 2026, OpenDigger used [GHArchive](https://www.gharchive.org/) as its source for archived public GitHub events.
 
 ## Missing Data
 
-Due to potential service outages from GHArchive, there is data loss in OpenDigger's GitHub data source. The following time periods currently show missing data:
+From May 2025 through September 2026, GHArchive missed a substantial number of GitHub events, leaving significant gaps in OpenDigger’s GitHub event data for that period. See the [GHArchive discussion about missing events](https://github.com/igrigorik/gharchive.org/issues/310).
+
+Earlier known gaps are listed below.
 
 - 2016-10-21-18
 - 2018-10-21-23

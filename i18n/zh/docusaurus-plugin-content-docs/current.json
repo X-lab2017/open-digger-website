@@ -17,9 +17,6 @@
   "sidebar.userDocSidebar.link.PolarDBDashboard": {
     "message": "PolarDB 社区大屏"
   },
-  "sidebar.userDocSidebar.link.OpenAtomDashboard": {
-    "message": "开放原子全球协作大屏"
-  },
   "sidebar.userDocSidebar.category.contribution_programs": {
     "message": "贡献活动"
   },
