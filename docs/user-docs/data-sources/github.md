@@ -2,13 +2,22 @@
 
 ## 数据来源
 
-OpenDigger 使用 [GHArchive](https://www.gharchive.org/) 作为数据源，采集 GitHub 全域日志数据并使用 [ClickHouse](https://github.com/ClickHouse/ClickHouse) 云服务作为数据服务基础设施。
+### OpenDigger GitHub 事件归档
 
-数据采集、清洗与入库的相关代码目前并未开源至 OpenDigger 项目，作为定时任务每小时运行并导入数据到数据库。
+OpenDigger 通过 [GitHub 公开 Events API](https://docs.github.com/en/rest/activity/events#list-public-events) 独立采集公开事件，并在 `gharchive.open-digger.net` 托管按小时打包的归档。归档从 2026 年 9 月 6 日（UTC）起提供，无需登录即可下载。文件沿用 GHArchive 的 `YYYY-MM-DD-H.json.gz` 命名格式，已有的下载工具可以替换下载域名并沿用原路径。归档的覆盖范围取决于 GitHub API 提供的公开事件。
+
+- [小时归档示例](https://gharchive.open-digger.net/2026-09-06-2.json.gz)
+- [同一小时的清单](https://gharchive.open-digger.net/2026-09-06-2.manifest.json)，包含每分钟事件数和用于校验文件的 SHA-256 校验和。
+
+### GHArchive
+
+2026 年 9 月之前，OpenDigger 使用 [GHArchive](https://www.gharchive.org/) 的 GitHub 公开事件归档作为数据来源。
 
 ## 数据缺失
 
-由于 GHArchive 可能存在服务不可用的情况，所以 OpenDigger 的 GitHub 数据源存在部分数据缺失的情况，目前缺失的数据时段如下：
+2025 年 5 月至 2026 年 9 月期间，GHArchive 漏采了大量 GitHub 事件，导致 OpenDigger 的 GitHub 事件数据在这段时间存在较大缺失。详见 [GHArchive 漏采讨论](https://github.com/igrigorik/gharchive.org/issues/310)。
+
+更早的已知缺失时段如下。
 
 - 2016-10-21-18
 - 2018-10-21-23

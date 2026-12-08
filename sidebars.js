@@ -21,6 +21,7 @@ const sidebars = {
       collapsed: true,
       items: [
         'user-docs/data-sources/github',
+        'user-docs/data-sources/atomgit',
         'user-docs/data-sources/gitee',
       ],
     },
@@ -101,6 +102,21 @@ const sidebars = {
       items: [
         {
           type: 'link',
+          label: 'OpenShare',
+          href: 'https://open-share.com/',
+        },
+        {
+          type: 'link',
+          label: 'CNCF DevStats',
+          href: 'https://devstats.cncf.io/',
+        },
+        {
+          type: 'link',
+          label: 'PolarDBDashboard',
+          href: 'https://polardbx.com/dataPanorama',
+        },
+        {
+          type: 'link',
           label: 'HyperCRX',
           href: 'https://github.com/hypertrons/hypertrons-crx',
         },
@@ -108,16 +124,6 @@ const sidebars = {
           type: 'link',
           label: 'OpenGalaxy',
           href: 'https://open-galaxy.x-lab.info/',
-        },
-        {
-          type: 'link',
-          label: 'OpenAtomDashboard',
-          href: 'https://openatom-dashboard.x-lab.info/',
-        },
-        {
-          type: 'link',
-          label: 'PolarDBDashboard',
-          href: 'https://polardbx.com/dataPanorama',
         },
       ]
     },
