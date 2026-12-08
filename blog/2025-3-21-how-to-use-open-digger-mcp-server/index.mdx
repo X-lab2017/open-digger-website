@@ -6,6 +6,8 @@ slug: 2025-3-21-how-to-use-open-digger-mcp-server
 
 > 近期 MCP 概念在开源生态中非常火热，OpenDigger 也实现并开源了自己的第一版 MCP 服务，并通过对于 Kubernetes 项目的分析验证了利用大模型实时获取开源数据指标并进行分析的可行性。
 
+{/* truncate */}
+
 ## 什么是 MCP？
 
 MCP (Model Context Protocol，模型上下文协议) 是由 Claude 的母公司 Anthropic 在 2024 年底推出的一种开放协议，它通过提供一种标准化的接口，旨在实现大语言模型（LLM）与外部数据源及工具的无缝集成。MCP 服务可以提供如静态资源（Resource）、工具调用（Tool）、LLM 提示词（Prompt）等多种不同类型的能力，方便支持 MCP 的工具无缝访问外部的数据源或进行自动化工具调用，使大模型在生成过程中可以使用这些能力来辅助和增强生成效果。
