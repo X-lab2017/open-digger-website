@@ -354,44 +354,44 @@ OpenDigger 并未为全域所有仓库和用户均导出指标数据，具体导
 
 对于导出的仓库和开发者，OpenDigger 会同时导出一份元数据，其地址为：
 
-仓库：`https://oss.open-digger.cn/{platform}/{org/login}/meta.json`（[示例](https://oss.open-digger.cn/github/X-lab2017/open-digger/meta.json)）
+仓库：`https://oss.open-digger.cn/{platform}/{owner}/{repo}/meta.json`（[示例](https://oss.open-digger.cn/github/X-lab2017/open-digger/meta.json)）
 
-开发者：`https://oss.open-digger.cn/{platform}/{org/login}/{repo}/meta.json`（[示例](https://oss.open-digger.cn/github/frank-zsy/meta.json)）
+开发者：`https://oss.open-digger.cn/{platform}/{login}/meta.json`（[示例](https://oss.open-digger.cn/github/frank-zsy/meta.json)）
 
 元数据中包含如下字段：
 
 - `updatedAt`：数据更新时间。
 - `type`：仓库或开发者类型，值是 `repo` 或 `user`。
 - `id`：仓库或开发者在平台数据库中的 ID。
-- `labels`：仓库或开发者在 OpenDigger 中所属标签。关于该字段，请参考标签数据相关文档。
+- `labels`：仓库所属标签的导出列表。标签本身的元数据和指标地址见[标签数据](../label-data.md)。
 
 例如，对于 [OpenDigger](https://github.com/X-lab2017/open-digger) 仓库，其元数据为：
 
 ```json
 {
-  "updatedAt": 1725221391661,     // 更新时间时间戳
-  "type": "repo",                 // 元数据类型
-  "id": 288431943,                // 仓库在 GitHub 中的唯一 ID
-  "labels": [                     // 仓库所属标签
+  "updatedAt": 1796160300942,
+  "type": "repo",
+  "id": 288431943,
+  "labels": [
     {
-      "id": ":communities/mulan", // 木兰社区
-      "name": "Mulan",
-      "type": "Community"
+      "id": ":divisions/CN",
+      "name": "China",
+      "type": "Division-0"
     },
     {
-      "id": ":communities/xlab",  // X-lab 社区
+      "id": ":communities/xlab",
       "name": "X-lab",
       "type": "Community"
     },
     {
-      "id": ":communities/xlab/open_digger",  // OpenDigger 项目
-      "name": "OpenDigger",
-      "type": "Project"
+      "id": ":communities/mulan",
+      "name": "Mulan",
+      "type": "Community"
     },
     {
-      "id": ":regions/CN",        // 中国项目
-      "name": "China",
-      "type": "Region"
+      "id": ":communities/xlab/open_digger",
+      "name": "OpenDigger",
+      "type": "Project"
     }
   ]
 }
