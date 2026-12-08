@@ -354,44 +354,44 @@ For OpenDigger's export strategy, please refer to the export table section in th
 
 For the exported repositories and users, OpenDigger also exports a metadata file available at:
 
-Repository: `https://oss.open-digger.cn/{platform}/{org/login}/meta.json` (example: [OpenDigger metadata](https://oss.open-digger.cn/github/X-lab2017/open-digger/meta.json))
+Repository: `https://oss.open-digger.cn/{platform}/{owner}/{repo}/meta.json` (example: [OpenDigger metadata](https://oss.open-digger.cn/github/X-lab2017/open-digger/meta.json))
 
-User: `https://oss.open-digger.cn/{platform}/{org/login}/{repo}/meta.json` (example: [User metadata](https://oss.open-digger.cn/github/frank-zsy/meta.json))
+User: `https://oss.open-digger.cn/{platform}/{login}/meta.json` (example: [User metadata](https://oss.open-digger.cn/github/frank-zsy/meta.json))
 
 The metadata includes the following fields:
 
 - `updatedAt`: Data update timestamp.
 - `type`: Repository or user type, values are `repo` or `user`.
 - `id`: Unique ID of the repository or user in the platform's database.
-- `labels`: Tags associated with the repository or user in OpenDigger. For details, please refer to the relevant documentation on tag data.
+- `labels`: Exported list of labels the repository belongs to. See [Label Data](../label-data.md) for label metadata and metric URLs.
 
 For example, for the [OpenDigger](https://github.com/X-lab2017/open-digger) repository, its metadata is:
 
 ```json
 {
-  "updatedAt": 1725221391661,     // Update timestamp
-  "type": "repo",                 // Metadata type
-  "id": 288431943,                // Unique ID of the repository on GitHub
-  "labels": [                     // Tags associated with the repository
+  "updatedAt": 1796160300942,
+  "type": "repo",
+  "id": 288431943,
+  "labels": [
     {
-      "id": ":communities/mulan", // Mulan Community
-      "name": "Mulan",
-      "type": "Community"
+      "id": ":divisions/CN",
+      "name": "China",
+      "type": "Division-0"
     },
     {
-      "id": ":communities/xlab",  // X-lab Community
+      "id": ":communities/xlab",
       "name": "X-lab",
       "type": "Community"
     },
     {
-      "id": ":communities/xlab/open_digger",  // OpenDigger Project
-      "name": "OpenDigger",
-      "type": "Project"
+      "id": ":communities/mulan",
+      "name": "Mulan",
+      "type": "Community"
     },
     {
-      "id": ":regions/CN",        // China Project
-      "name": "China",
-      "type": "Region"
+      "id": ":communities/xlab/open_digger",
+      "name": "OpenDigger",
+      "type": "Project"
     }
   ]
 }
