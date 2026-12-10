@@ -31,8 +31,8 @@
     "message": "🔥GSoC'25",
     "description": "Navbar item with label activityDocs"
   },
-  "item.label.community_openrank_leaderboard": {
-    "message": "Community OpenRank Leaderboard",
-    "description": "Navbar item with label leaderboard"
+  "item.label.data_status": {
+    "message": "Data status",
+    "description": "Navbar link to the data infrastructure status page"
   }
 }

@@ -1,0 +1,329 @@
+import React, { type CSSProperties, type ReactNode, useState } from 'react';
+import Layout from '@theme/Layout';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {
+  readEvents, readPackages, registryMetrics, totalFor, useSnapshot,
+  type EventsSnapshot, type Registry, type RegistryMetric,
+} from './data';
+import { getCopy, type Copy } from './copy';
+import styles from './styles.module.css';
+
+const platformColors: Record<string, string> = {
+  GitHub: '#60E4CC', Gitee: '#9585FF', GitLab: '#FFA977', AtomGit: '#66AFFF', Other: '#8191B0',
+};
+
+const registryNames: Record<string, string> = {
+  npm: 'npm', go: 'Go', pypi: 'PyPI', nuget: 'NuGet', maven: 'Maven Central',
+  cargo: 'crates.io', rubygems: 'RubyGems',
+};
+
+function getFormatters(locale: string) {
+  const number = new Intl.NumberFormat(locale);
+  const short = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 2 });
+  const date = new Intl.DateTimeFormat(locale, {
+    timeZone: 'Asia/Shanghai', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  });
+  const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 2 });
+  return { number, short, date, percent };
+}
+
+type Formatters = ReturnType<typeof getFormatters>;
+
+function timeLabel(value: string | null | undefined, format: Formatters) {
+  return value && Number.isFinite(Date.parse(value)) ? format.date.format(new Date(value)) : '—';
+}
+
+function NumberValue({ value, format, compact = false }: {
+  value: number | null | undefined;
+  format: Formatters;
+  compact?: boolean;
+}) {
+  if (value == null) return <>—</>;
+  const exact = format.number.format(value);
+  return compact ? <span title={exact} aria-label={exact}>{format.short.format(value)}</span> : <>{exact}</>;
+}
+
+function SnapshotMeta({ updated, busy, failed, copy, format }: {
+  updated?: string;
+  busy: boolean;
+  failed: boolean;
+  copy: Copy;
+  format: Formatters;
+}) {
+  const old = updated && Date.now() - Date.parse(updated) > 2 * 60 * 60 * 1000;
+  const label = failed ? (updated ? copy.retained : copy.unavailable) :
+    updated ? (old ? copy.delayed : copy.current) : copy.retrying;
+  return (
+    <div className={styles.snapshot} data-state={failed || old ? 'warning' : updated ? 'ready' : 'loading'}>
+      <span className={styles.snapshotState} role="status">
+        <span className={styles.indicator} aria-hidden="true" />{label}
+      </span>
+      {updated && (
+        <time dateTime={updated} title={copy.updated + ' · ' + copy.timeZone}>
+          {timeLabel(updated, format)}
+        </time>
+      )}
+      {!updated && busy && <span className={styles.loadingRule} aria-hidden="true" />}
+    </div>
+  );
+}
+
+function PanelHeading({ id, title, symbol, meta }: {
+  id: string;
+  title: string;
+  symbol: string;
+  meta: ReactNode;
+}) {
+  return (
+    <div className={styles.panelHeading}>
+      <div className={styles.panelTitle}>
+        <span className={styles.panelIcon} aria-hidden="true">{symbol}</span>
+        <h2 id={id}>{title}</h2>
+      </div>
+      {meta}
+    </div>
+  );
+}
+
+function EmptyState({ failed, copy, retry }: { failed: boolean; copy: Copy; retry: () => void }) {
+  return (
+    <div className={styles.empty}>
+      <p>{failed ? copy.unavailable : copy.retrying}</p>
+      {failed && <button type="button" onClick={retry}>{copy.tryAgain}</button>}
+    </div>
+  );
+}
+
+function Stat({ label, value, format, mobileCompact = false }: {
+  label: string;
+  value: number | null | undefined;
+  format: Formatters;
+  mobileCompact?: boolean;
+}) {
+  return (
+    <div className={styles.stat}>
+      <dt>{label}</dt>
+      <dd>
+        <span className={mobileCompact ? styles.desktopCount : undefined}><NumberValue value={value} format={format} /></span>
+        {mobileCompact && <span className={styles.mobileCount}><NumberValue value={value} format={format} compact /></span>}
+      </dd>
+    </div>
+  );
+}
+
+function Events({ data, copy, format }: { data: EventsSnapshot; copy: Copy; format: Formatters }) {
+  const platforms = Object.entries(data.events_by_platform).sort((a, b) => b[1] - a[1]);
+  const total = platforms.reduce((sum, [, count]) => sum + count, 0);
+  let end = 0;
+  const slices = total
+    ? platforms.map(([name, count]) => {
+      const start = end;
+      end += 100 * count / total;
+      return `${platformColors[name] ?? platformColors.Other} ${start}% ${end}%`;
+    })
+    : [];
+
+  return (
+    <>
+      <div className={styles.headlineNumber}>
+        <span className={styles.measure}>{copy.eventsTotal}</span>
+        <strong><NumberValue value={data.events_count} format={format} compact /></strong>
+        <span className={styles.exact}>{format.number.format(data.events_count)}</span>
+      </div>
+
+      <div className={styles.eventChart}>
+        <div
+          className={styles.donut}
+          style={slices.length ? { background: `conic-gradient(${slices.join(',')})` } : undefined}
+          aria-hidden="true"
+        >
+          <div><span>{copy.platformShare}</span></div>
+        </div>
+        <ul className={styles.platformList} aria-label={copy.platformShare}>
+          {platforms.map(([name, count]) => {
+            const share = total ? count / total : 0;
+            return (
+              <li key={name}>
+                <span className={styles.platformName}>
+                  <i style={{ background: platformColors[name] ?? platformColors.Other }} aria-hidden="true" />
+                  {name === 'Other' ? copy.other : name}
+                </span>
+                <span className={styles.platformCount}>{format.number.format(count)}</span>
+                <span className={styles.share}>{share > 0 && share < 0.0001 ? '<0.01%' : format.percent.format(share)}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <dl className={styles.eventStats}>
+        <Stat label={copy.users} value={data.users_count} format={format} />
+        <Stat label={copy.issues} value={data.analyzed_issues_count} format={format} />
+        <Stat label={copy.pulls} value={data.analyzed_pull_requests_count} format={format} />
+        <Stat label={copy.labels} value={data.labels_count} format={format} />
+        <Stat label={copy.coveredRepos} value={data.labeled_repositories_count} format={format} />
+      </dl>
+    </>
+  );
+}
+
+function Supply({ registries, copy, format }: { registries: Registry[]; copy: Copy; format: Formatters }) {
+  const [metric, setMetric] = useState<RegistryMetric>('packages_count');
+  const labels: Record<RegistryMetric, string> = {
+    packages_count: copy.packages,
+    versions_count: copy.versions,
+    dependencies_count: copy.dependencies,
+  };
+  const rows = [...registries].sort((a, b) => (b[metric] ?? -1) - (a[metric] ?? -1));
+  const max = rows[0]?.[metric] ?? 0;
+  const snapshots = [...new Set(registries.map((row) => row.counts_as_of_utc).filter(Boolean))];
+  const countsTime = snapshots.length > 1 ? copy.countsVary :
+    snapshots.length === 1 ? copy.countsAsOf + ' ' + timeLabel(snapshots[0], format) : copy.countsUnavailable;
+
+  if (!registries.length) return <p className={styles.empty}>{copy.noRegistry}</p>;
+  return (
+    <>
+      <dl className={styles.supplyTotals}>
+        {registryMetrics.map((key) => (
+          <Stat key={key} label={labels[key]} value={totalFor(registries, key)} format={format} mobileCompact />
+        ))}
+      </dl>
+
+      <div className={styles.compareHeader}>
+        <h3>{copy.registries}<span>{registries.length}</span></h3>
+        <div className={styles.segmented} role="group" aria-label={copy.metricSelector}>
+          {registryMetrics.map((key) => (
+            <button key={key} type="button" aria-pressed={metric === key} onClick={() => setMetric(key)}>
+              {labels[key]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.registryListHeader} aria-hidden="true">
+        <span>{labels[metric]}</span><span>{copy.published}</span>
+      </div>
+      <ul className={styles.registryList} aria-label={copy.metricSelector + ' · ' + labels[metric]}>
+        {rows.map((row) => {
+          const ratio = max ? (row[metric] ?? 0) / max : 0;
+          return (
+            <li key={row.registry}>
+              <span className={styles.registryName} title={row.registry}>{registryNames[row.ecosystem] ?? row.ecosystem}</span>
+              <span className={styles.barTrack} aria-hidden="true">
+                <span style={{ '--bar-width': `${100 * ratio}%` } as CSSProperties} />
+              </span>
+              <span className={styles.registryCount}><NumberValue value={row[metric]} format={format} /></span>
+              <time dateTime={row.latest_version_published_utc ?? undefined} title={copy.published + ' · ' + copy.timeZone}>
+                {timeLabel(row.latest_version_published_utc, format)}
+              </time>
+            </li>
+          );
+        })}
+      </ul>
+      <p className={styles.caption}>{countsTime}</p>
+    </>
+  );
+}
+
+function HuggingFace({ registry, copy, format }: { registry: Registry; copy: Copy; format: Formatters }) {
+  return (
+    <>
+      <div className={styles.modelContent}>
+        <div className={styles.headlineNumber}>
+          <span className={styles.measure}>{copy.models}</span>
+          <strong><NumberValue value={registry.packages_count} format={format} /></strong>
+        </div>
+        <dl className={styles.modelStats}>
+          <Stat label={copy.modelVersions} value={registry.versions_count} format={format} />
+          <Stat label={copy.dependencies} value={registry.dependencies_count} format={format} />
+        </dl>
+        <dl className={styles.modelTimes}>
+          <div><dt>{copy.published}</dt><dd>{timeLabel(registry.latest_version_published_utc, format)}</dd></div>
+          <div><dt>{copy.ingested}</dt><dd>{timeLabel(registry.last_version_recorded_utc, format)}</dd></div>
+        </dl>
+      </div>
+      <p className={styles.caption}>
+        {registry.packages_count_source === 'registry_counter' && <>{copy.liveCounter}{' '}</>}
+        {registry.counts_as_of_utc && <>{copy.countsAsOf} {timeLabel(registry.counts_as_of_utc, format)}</>}
+      </p>
+    </>
+  );
+}
+
+export default function DataStatusPage() {
+  const { siteConfig, i18n } = useDocusaurusContext();
+  const copy = getCopy(i18n.currentLocale);
+  const format = getFormatters(copy.locale);
+  const oss = siteConfig.customFields.ossBaseUrl as string;
+  const eventsUrl = new URL('status/events.json', oss).href;
+  const packagesUrl = new URL('status/packages.json', oss).href;
+  const [refresh, setRefresh] = useState(0);
+  const refreshData = () => setRefresh((previous) => previous + 1);
+  const events = useSnapshot(eventsUrl, readEvents, refresh);
+  const packages = useSnapshot(packagesUrl, readPackages, refresh);
+  const busy = events.busy || packages.busy;
+  const supply = packages.data?.registries.filter((row) => row.ecosystem !== 'huggingface') ?? [];
+  const huggingFace = packages.data?.registries.find((row) => row.ecosystem === 'huggingface');
+  const eventsMeta = <SnapshotMeta updated={events.data?.updated_at_utc} busy={events.busy} failed={events.failed} copy={copy} format={format} />;
+  const packagesMeta = <SnapshotMeta updated={packages.data?.updated_at_utc} busy={packages.busy} failed={packages.failed} copy={copy} format={format} />;
+
+  return (
+    <Layout title={copy.title} description={copy.description} wrapperClassName={styles.shell}>
+      <div className={styles.dashboard}>
+        <div className={styles.wrap}>
+          <header className={styles.hero}>
+            <div className={styles.heroText}>
+              <div className={styles.brand}><span aria-hidden="true" />OpenDigger</div>
+              <h1>{copy.title}</h1>
+              <p>{copy.description}</p>
+              <div className={styles.cadence}>{copy.cadence}</div>
+            </div>
+            <div className={styles.orbital} aria-hidden="true">
+              <i className={styles.orbitOne} /><i className={styles.orbitTwo} /><i className={styles.orbitThree} />
+              <i className={styles.core} /><i className={styles.nodeGreen} />
+              <i className={styles.nodeBlue} /><i className={styles.nodeGold} />
+            </div>
+          </header>
+
+          <div className={styles.toolbar}>
+            <nav aria-label={copy.navigation} className={styles.sectionNav}>
+              <a href="#code-platforms"><i />{copy.events}</a>
+              <a href="#supply-chain"><i />{copy.supply}</a>
+              <a href="#hugging-face"><i />{copy.huggingFace}</a>
+            </nav>
+            <button type="button" className={styles.refresh} onClick={refreshData} disabled={busy}
+                    aria-label={busy ? copy.refreshing : copy.refresh}>
+              <span aria-hidden="true" className={busy ? styles.rotating : undefined}>↻</span>{copy.refresh}
+            </button>
+          </div>
+
+          <div className={styles.panels}>
+            <section className={styles.panel} id="code-platforms" aria-labelledby="code-platforms-title">
+              <PanelHeading id="code-platforms-title" title={copy.events} symbol="〉_" meta={eventsMeta} />
+              {events.data ? <Events data={events.data} copy={copy} format={format} /> :
+                <EmptyState failed={events.failed} copy={copy} retry={refreshData} />}
+            </section>
+            <section className={`${styles.panel} ${styles.supplyPanel}`} id="supply-chain" aria-labelledby="supply-chain-title">
+              <PanelHeading id="supply-chain-title" title={copy.supply} symbol="◇" meta={packagesMeta} />
+              {packages.data ? <Supply registries={supply} copy={copy} format={format} /> :
+                <EmptyState failed={packages.failed} copy={copy} retry={refreshData} />}
+            </section>
+            <section className={`${styles.panel} ${styles.modelsPanel}`} id="hugging-face" aria-labelledby="hugging-face-title">
+              <PanelHeading id="hugging-face-title" title={copy.huggingFace} symbol="✧" meta={packagesMeta} />
+              {huggingFace ? <HuggingFace registry={huggingFace} copy={copy} format={format} /> :
+                packages.data ? <p className={styles.empty}>{copy.noRegistry}</p> :
+                  <EmptyState failed={packages.failed} copy={copy} retry={refreshData} />}
+            </section>
+          </div>
+
+          <div className={styles.sources}>
+            <span>{copy.feeds}</span>
+            <a href={eventsUrl}>{copy.eventsJson} <span aria-hidden="true">↗</span></a>
+            <a href={packagesUrl}>{copy.packagesJson} <span aria-hidden="true">↗</span></a>
+            <span className={styles.timeZone}>{copy.timeZone}</span>
+          </div>
+        </div>
+      </div>
+    </Layout>
+  );
+}

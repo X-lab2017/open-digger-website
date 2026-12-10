@@ -31,8 +31,8 @@
     "message": "🔥GSoC'25",
     "description": "Navbar item with label activityDocs"
   },
-  "item.label.community_openrank_leaderboard": {
-    "message": "OpenRank 贡献度排行榜",
-    "description": "Navbar item with label leaderboard"
+  "item.label.data_status": {
+    "message": "数据状态",
+    "description": "Navbar link to the data infrastructure status page"
   }
 }
