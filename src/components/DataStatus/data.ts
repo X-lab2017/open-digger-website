@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 export const registryMetrics = ['packages_count', 'versions_count', 'dependencies_count'] as const;
 export type RegistryMetric = typeof registryMetrics[number];
 type RegistryCounts = Record<RegistryMetric, number | null>;
+export type SupplyTotals = Record<RegistryMetric, number> & { counts_as_of_utc: string };
 
 export type Registry = RegistryCounts & {
   registry: string;
@@ -38,6 +39,7 @@ export type EventsSnapshot = {
 export type PackagesSnapshot = {
   updated_at_utc: string;
   registries: Registry[];
+  totals?: SupplyTotals;
 };
 
 const eventMetrics = [
@@ -81,12 +83,11 @@ export function readPackages(input: unknown): PackagesSnapshot {
         registryMetrics.every((key) => row[key] == null || isCount(row[key])))) {
     throw new Error('Invalid registry snapshot');
   }
-  return input as PackagesSnapshot;
-}
-
-export function totalFor(registries: Registry[], metric: RegistryMetric): number | null {
-  if (!registries.some((registry) => registry[metric] != null)) return null;
-  return registries.reduce((total, row) => total + (row[metric] ?? 0), 0);
+  const totals = input.totals;
+  // Older snapshots contain featured-registry sums without a full-count timestamp.
+  const fullTotals = isObject(totals) && isTimestamp(totals.counts_as_of_utc) &&
+    registryMetrics.every((key) => isCount(totals[key])) ? totals as SupplyTotals : undefined;
+  return { ...(input as PackagesSnapshot), totals: fullTotals };
 }
 
 export function getHuggingFaceCounts(registry: Registry, displayModelCount?: number | null): RegistryCounts {
