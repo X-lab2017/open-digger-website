@@ -289,39 +289,6 @@
   "homepage.pullPreviewWarning": {
     "message": "⚠ Warning: This is a preview deploy of OpenDigger website for <a href='https://github.com/X-lab2017/open-digger-website/pull/{pullNumber}'>PR#{pullNumber}</a>, please do not share! To visit OpenDigger official website please go to <a href='https://open-digger.cn/'>https://open-digger.cn</a>。"
   },
-  "homepage.tagLine": {
-    "message": "Open Source Analysis Platform"
-  },
-  "homepage.getStarted": {
-    "message": "OpenDigger Introduction in 5 min 🔊"
-  },
-  "features.richMetrics.title": {
-    "message": "Rich Metrics"
-  },
-  "features.richMetrics.url": {
-    "message": "/en/docs/user_docs/playground"
-  },
-  "features.richMetrics.desc": {
-    "message": "OpenDigger implements metrics from <a href='https://chaoss.community/metrics/'>CHAOSS community</a> as many as possible as well as metrics developed by X-lab like <a href='/en/docs/metrics/openrank/community_openrank'>OpenRank</a>."
-  },
-  "features.easyToUse.title": {
-    "message": "Easy to Use"
-  },
-  "features.easyToUse.url": {
-    "message": "/en/docs/user_docs/intro"
-  },
-  "features.easyToUse.desc": {
-    "message": "OpenDigger exports and stores all the implemented metrics as separate files on cloud for anyone and any applications to use."
-  },
-  "features.variousApplications.title": {
-    "message": "Various Applications"
-  },
-  "features.variousApplications.url": {
-    "message": ""
-  },
-  "features.variousApplications.desc": {
-    "message": "There are lots of downstream applications using metrics data from OpenDigger like <a href='https://open-leaderboard.x-lab.info/'>OpenLeaderboard</a>, <a href='https://github.com/hypertrons/hypertrons-crx'>HyperCRX</a>, <a href='https://open-galaxy.x-lab.info/'>OpenGalaxy</a> and etc."
-  },
   "metricCharts.title": {
     "message": "Metric {metric} for {name}"
   },

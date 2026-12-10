@@ -177,13 +177,16 @@ const config: Config = {
           <a href="https://beian.miit.gov.cn/" target="_blank">浙ICP备18048778号-4</a>`,
       },
       colorMode: {
-        defaultMode: 'light',
+        defaultMode: 'dark',
         disableSwitch: true,
         respectPrefersColorScheme: false,
       },
       prism: {
         theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        darkTheme: {
+          ...prismThemes.dracula,
+          plain: { ...prismThemes.dracula.plain, backgroundColor: '#0d1729', color: '#e4edff' },
+        },
       },
     }) satisfies Preset.ThemeConfig,
 };

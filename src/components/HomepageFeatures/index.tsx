@@ -1,63 +1,53 @@
-import React from 'react';
-import clsx from 'clsx';
-import Heading from '@theme/Heading';
+import Link from '@docusaurus/Link';
+import type { HomeCopy } from './content';
 import styles from './styles.module.css';
-import { translate } from '@docusaurus/Translate';
 
-type FeatureItem = {
-  title: string;
-  url: string;
-  Svg: React.ComponentType<React.ComponentProps<'svg'>>;
-  description: string;
-};
+const resourceLinks = [
+  { to: '/docs/user-docs/metrics/metrics-usage-guide', copy: 'metrics', symbol: '∑' },
+  { to: '/docs/user-docs/metrics/playground', copy: 'playground', symbol: '〉_' },
+  { to: '/docs/user-docs/label-data', copy: 'labels', symbol: '#' },
+] as const;
 
-const FeatureList: FeatureItem[] = [
-  {
-    title: 'features.richMetrics.title',
-    url: 'features.richMetrics.url',
-    Svg: require('@site/static/img/rich-metrics.svg').default,
-    description: 'features.richMetrics.desc',
-  },
-  {
-    title: 'features.easyToUse.title',
-    url: 'features.easyToUse.url',
-    Svg: require('@site/static/img/easy-to-use.svg').default,
-    description: 'features.easyToUse.desc',
-  },
-  {
-    title: 'features.variousApplications.title',
-    url: 'features.variousApplications.url',
-    Svg: require('@site/static/img/various-applications.svg').default,
-    description: 'features.variousApplications.desc',
-  },
-];
+const applications = [
+  { name: 'OpenShare', to: 'https://open-share.com/', copy: 'openShare', mark: 'OS' },
+  { name: 'HyperCRX', to: 'https://github.com/hypertrons/hypertrons-crx', copy: 'hyperCrx', mark: 'HX' },
+  { name: 'OpenGalaxy', to: 'https://open-galaxy.x-lab.info/', copy: 'openGalaxy', mark: 'OG' },
+] as const;
 
-function Feature({ Svg, title, description, url }: FeatureItem) {
+export default function HomepageFeatures({ copy }: { copy: HomeCopy }) {
   return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">
-          <a href={translate({ id: url })}>{translate({ id: title })}</a>
-        </Heading>
-        <p dangerouslySetInnerHTML={{ __html: translate({ id: description }) }} />
-      </div>
-    </div>
-  );
-}
-
-export default (): JSX.Element => {
-  return (
-    <section className={styles.features}>
-      <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+    <>
+      <section className={styles.section} aria-labelledby="home-resources">
+        <h2 id="home-resources">{copy.resources}</h2>
+        <div className={styles.cards}>
+          {resourceLinks.map(({ to, copy: key, symbol }) => (
+            <Link key={key} className={styles.card} to={to}>
+              <span className={styles.mark} aria-hidden="true">{symbol}</span>
+              <div className={styles.resourceText}>
+                <h3>{copy[key][0]}</h3>
+                <p>{copy[key][1]}</p>
+              </div>
+              <span className={styles.arrow} aria-hidden="true">→</span>
+            </Link>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className={styles.section} aria-labelledby="home-applications">
+        <h2 id="home-applications">{copy.applications}</h2>
+        <div className={styles.cards}>
+          {applications.map(({ name, to, copy: key, mark }) => (
+            <Link key={key} className={styles.card} href={to}>
+              <span className={styles.mark} aria-hidden="true">{mark}</span>
+              <div className={styles.resourceText}>
+                <h3>{name}</h3>
+                <p>{copy[key]}</p>
+              </div>
+              <span className={styles.arrow} aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

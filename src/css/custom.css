@@ -6,30 +6,113 @@
 
 /* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #3366FF;
-  --ifm-color-primary-dark: #144fff;
-  --ifm-color-primary-darker: #0544ff;
-  --ifm-color-primary-darkest: #0036d6;
-  --ifm-color-primary-light: #527dff;
-  --ifm-color-primary-lighter: #6188ff;
-  --ifm-color-primary-lightest: #89a6ff;
+  --od-canvas: #080d18;
+  --od-surface: #101929;
+  --od-inset: #0b1321;
+  --od-raised: #142136;
+  --od-border: #23314a;
+  --od-ink: #f1f6ff;
+  --od-body: #d1dbee;
+  --od-muted: #9cacc4;
+  --od-teal: #70e8d1;
+  --od-violet: #afa7ff;
+  --od-gold: #ffd091;
+  --od-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
   --banner-height: 40px;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-background-color: #121B2E !important;
-  --ifm-color-primary: #6690FF;
-  --ifm-color-primary-dark: #4276ff;
-  --ifm-color-primary-darker: #3069ff;
-  --ifm-color-primary-darkest: #0045fa;
-  --ifm-color-primary-light: #8aaaff;
-  --ifm-color-primary-lighter: #9cb7ff;
-  --ifm-color-primary-lightest: #cad9ff;
-  --ifm-font-color-base-inverse: #ffffff;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-background-color: var(--od-canvas);
+  --ifm-background-surface-color: var(--od-surface);
+  --ifm-color-primary: #83e8d5;
+  --ifm-color-primary-dark: #65d9c5;
+  --ifm-color-primary-darker: #54d1bc;
+  --ifm-color-primary-darkest: #3fbaa9;
+  --ifm-color-primary-light: #9aefdf;
+  --ifm-color-primary-lighter: #adefe5;
+  --ifm-color-primary-lightest: #c9f7ef;
+  --ifm-color-content: var(--od-body);
+  --ifm-color-content-secondary: var(--od-muted);
+  --ifm-font-color-base: var(--od-body);
+  --ifm-heading-color: var(--od-ink);
+  --ifm-color-primary-contrast-background: #142e37;
+  --ifm-color-primary-contrast-foreground: #dbfff8;
+  --ifm-navbar-background-color: #0a101d;
+  --ifm-navbar-link-color: #c0cee2;
+  --ifm-navbar-link-hover-color: #76e7d3;
+  --ifm-navbar-search-input-background-color: var(--od-raised);
+  --ifm-navbar-search-input-color: #e0eaff;
+  --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg fill="%23b0c5e1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" height="16px" width="16px"><path d="M6.02945,10.20327a4.17382,4.17382,0,1,1,4.17382-4.17382A4.15609,4.15609,0,0,1,6.02945,10.20327Zm9.69195,4.2199L10.8989,9.59979A5.88021,5.88021,0,0,0,12.058,6.02856,6.00467,6.00467,0,1,0,9.59979,10.8989l4.82338,4.82338a.89729.89729,0,0,0,1.29912,0,.89749.89749,0,0,0-.00087-1.29909Z" /></svg>');
+  --ifm-dropdown-background-color: #111d31;
+  --ifm-dropdown-link-color: #e0eaff;
+  --ifm-menu-color: #bbc9dd;
+  --ifm-menu-color-active: var(--od-teal);
+  --ifm-menu-color-background-active: #18303b;
+  --ifm-menu-color-background-hover: var(--od-raised);
+  --ifm-toc-border-color: var(--od-border);
+  --ifm-color-emphasis-300: #2b3b56;
+  --ifm-color-emphasis-400: #546781;
+  --ifm-code-background: var(--od-raised);
+  --ifm-table-border-color: #314460;
+  --ifm-table-stripe-background: #101a2c;
+  --ifm-footer-background-color: #0a101d;
+  --docusaurus-highlighted-code-line-bg: #31486c66;
+}
+
+html[data-theme='dark'] body {
+  background: radial-gradient(ellipse 900px 500px at 65% 0, #142139, transparent 76%), var(--od-canvas);
+}
+
+html[data-theme='dark'] .navbar {
+  border-bottom: 1px solid #202c43;
+}
+
+html[data-theme='dark'] .footer.footer--dark {
+  --ifm-footer-background-color: #0a101d;
+  --ifm-footer-color: var(--od-muted);
+  border-top: 1px solid var(--od-border);
+}
+
+html[data-theme='dark'] :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--od-teal);
+  outline-offset: 3px;
+}
+
+html[data-theme='dark'] .theme-doc-sidebar-container {
+  background: #0b1321;
+}
+
+html[data-theme='dark'] .theme-doc-markdown,
+html[data-theme='dark'].blog-post-page .markdown {
+  line-height: 1.76;
+}
+
+html[data-theme='dark'] .markdown h2 {
+  padding-bottom: .34em;
+  border-bottom: 1px solid var(--od-border);
+}
+
+html[data-theme='dark'] :is(.theme-code-block, .pagination-nav__link, .alert) {
+  overflow-wrap: anywhere;
+  border: 1px solid var(--od-border);
+  border-radius: 10px;
+}
+
+html[data-theme='dark'] .theme-code-block pre {
+  tab-size: 2;
+}
+
+html[data-theme='dark'] .markdown table th {
+  color: var(--od-ink);
+  background: #17253c;
+}
+
+html[data-theme='dark']:is(.blog-list-page, .blog-tags-post-list-page) article {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--od-border);
+  border-radius: 15px;
+  background: var(--od-surface);
 }
 
 .fixed-banner {
@@ -78,9 +161,9 @@ blockquote {
 }
 
 html[data-theme="dark"] blockquote {
-  border-left: 6px solid #5c5d5f;
-  background-color: #243950;
-  color: #bcc3cc;
+  border-left: 4px solid var(--od-teal);
+  background-color: #142536;
+  color: var(--od-body);
   box-shadow: none;
 }
 
@@ -95,14 +178,14 @@ iframe {
 details {
   border: 1px solid #ccc;
   border-radius: 4px;
-  transition: all 1.3s ease;
+  transition: background-color .18s ease, border-color .18s ease;
   padding: 0.5em;
   transform: scale(1);
 }
 
 details:not([open]):hover {
-  transform: scale(1.02);
-  background-color: #362ecc74;
+  border-color: #536b94;
+  background-color: var(--od-raised);
 }
 
 summary {
@@ -130,8 +213,14 @@ details[open] summary::after {
   transform: translateY(-50%) rotate(270deg);
 }
 
-details:not([open]):hover {
-  background-color: #362ecc74;
+html[data-theme='dark'] details {
+  border-color: var(--od-border);
+  background: var(--od-surface);
+}
+
+html[data-theme='dark'] details:not([open]):hover {
+  border-color: #536b94;
+  background: var(--od-raised);
 }
 
 details>*:not(summary) {
@@ -148,13 +237,13 @@ table {
 }
 
 table a {
-  color: #0477eb;
+  color: var(--ifm-link-color);
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
 table a:hover {
-  color: #049eeb;
+  color: var(--ifm-link-hover-color);
   text-decoration: underline;
 }
 
@@ -179,6 +268,11 @@ table a:hover {
   border-radius: 12px;
   box-shadow: 4px 4px 0 #050137;
   box-sizing: border-box;
+}
+
+html[data-theme='dark'] :is(#elevatedbtn, #elevatedbtnEN) {
+  border: 1px solid var(--od-border);
+  box-shadow: none;
 }
 
 article {
