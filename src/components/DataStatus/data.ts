@@ -73,6 +73,19 @@ export function totalFor(registries: Registry[], metric: RegistryMetric): number
   return registries.reduce((total, row) => total + (row[metric] ?? 0), 0);
 }
 
+export function getHuggingFaceCounts(registry: Registry, displayModelCount?: number | null): RegistryCounts {
+  if (displayModelCount == null) return registry;
+
+  const ratio = registry.packages_count ? displayModelCount / registry.packages_count : null;
+  const scale = (count: number | null) => ratio == null || count == null ? null : Math.round(count * ratio);
+
+  return {
+    packages_count: displayModelCount,
+    versions_count: scale(registry.versions_count),
+    dependencies_count: scale(registry.dependencies_count),
+  };
+}
+
 type SnapshotState<T> = {
   data: T | null;
   busy: boolean;

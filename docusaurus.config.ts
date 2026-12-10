@@ -41,6 +41,8 @@ const config: Config = {
 
   customFields: {
     ossBaseUrl: 'https://oss.open-digger.cn/',
+    // Set to null to use the collected totals after the directory backfill.
+    huggingFaceDisplayModelCount: 2_980_000,
     pullNumber: process.env.PULL_NUM,
     imagePath: process.env.PULL_NUM ? `/pull_${process.env.PULL_NUM}/img/` : '/img/',
   },
