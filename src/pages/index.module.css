@@ -166,6 +166,13 @@
 .metricLabel { display: flex; align-items: center; gap: 8px; font-size: .83rem; }
 .metricLabel i { flex: 0 0 6px; height: 6px; border-radius: 50%; background: var(--tile-ink); }
 
+.metricLogo {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
 .metric strong {
   color: var(--tile-ink);
   font: 650 clamp(1.55rem, 3vw, 2.55rem)/1.06 var(--od-mono);
@@ -194,6 +201,7 @@
   .metrics { gap: 6px; }
   .metric { min-height: 88px; gap: 7px; padding: 9px 7px; border-radius: 10px; }
   .metricLabel { font-size: .69rem; gap: 4px; padding-right: 12px; line-height: 1.35; }
+  .metricLogo { width: 15px; height: 15px; flex-basis: 15px; }
   .metric strong { font-size: clamp(.97rem, 4.6vw, 1.5rem); margin-top: auto; }
   .metricArrow { top: 8px; right: 6px; font-size: .7rem; }
 }

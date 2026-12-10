@@ -16,6 +16,14 @@ export type Registry = RegistryCounts & {
 export const codePlatforms = ['GitHub', 'Gitee', 'GitLab', 'AtomGit'] as const;
 export type CodePlatform = typeof codePlatforms[number];
 
+export const platformLogoPaths: Record<CodePlatform | 'HuggingFace', string> = {
+  GitHub: 'logos/github.png',
+  Gitee: 'logos/gitee.png',
+  GitLab: 'logos/gitlab.png',
+  AtomGit: 'logos/atomgit.png',
+  HuggingFace: 'logos/huggingface.png',
+};
+
 export type EventsSnapshot = {
   updated_at_utc: string;
   events_count: number;
