@@ -19,9 +19,19 @@ const registryNames: Record<string, string> = {
   cargo: 'crates.io', rubygems: 'RubyGems',
 };
 
+const supplyRegistryDisplayCount = 87;
+const englishUnits = [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']] as const;
+
 function getFormatters(locale: string) {
   const number = new Intl.NumberFormat(locale);
-  const short = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 2 });
+  const precision = { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true };
+  const decimal = new Intl.NumberFormat(locale, precision);
+  const chinese = new Intl.NumberFormat(locale, { ...precision, notation: 'compact' });
+  const short = (value: number) => {
+    if (locale === 'zh-CN') return chinese.format(value);
+    const [scale, unit] = englishUnits.find(([scale]) => value >= scale) ?? [1, ''];
+    return decimal.format(value / scale) + unit;
+  };
   const date = new Intl.DateTimeFormat(locale, {
     timeZone: 'UTC', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   });
@@ -42,7 +52,7 @@ function NumberValue({ value, format, compact = false }: {
 }) {
   if (value == null) return <>—</>;
   const exact = format.number.format(value);
-  return compact ? <span title={exact} aria-label={exact}>{format.short.format(value)}</span> : <>{exact}</>;
+  return compact ? <span title={exact} aria-label={exact}>{format.short(value)}</span> : <>{exact}</>;
 }
 
 function SnapshotMeta({ updated, busy, failed, copy, format }: {
@@ -96,19 +106,16 @@ function EmptyState({ failed, copy, retry }: { failed: boolean; copy: Copy; retr
   );
 }
 
-function Stat({ label, value, format, mobileCompact = false }: {
+function Stat({ label, value, format, compact = false }: {
   label: string;
   value: number | null | undefined;
   format: Formatters;
-  mobileCompact?: boolean;
+  compact?: boolean;
 }) {
   return (
     <div className={styles.stat}>
       <dt>{label}</dt>
-      <dd>
-        <span className={mobileCompact ? styles.desktopCount : undefined}><NumberValue value={value} format={format} /></span>
-        {mobileCompact && <span className={styles.mobileCount}><NumberValue value={value} format={format} compact /></span>}
-      </dd>
+      <dd><NumberValue value={value} format={format} compact={compact} /></dd>
     </div>
   );
 }
@@ -136,7 +143,6 @@ function Events({ data, copy, format, oss }: {
       <div className={styles.headlineNumber}>
         <span className={styles.measure}>{copy.eventsTotal}</span>
         <strong><NumberValue value={data.events_count} format={format} compact /></strong>
-        <span className={styles.exact}>{format.number.format(data.events_count)}</span>
       </div>
 
       <div className={styles.eventChart}>
@@ -186,21 +192,20 @@ function Supply({ registries, copy, format }: { registries: Registry[]; copy: Co
   };
   const rows = [...registries].sort((a, b) => (b[metric] ?? -1) - (a[metric] ?? -1));
   const max = rows[0]?.[metric] ?? 0;
-  const snapshots = [...new Set(registries.map((row) => row.counts_as_of_utc).filter(Boolean))];
-  const countsTime = snapshots.length > 1 ? copy.countsVary :
-    snapshots.length === 1 ? copy.countsAsOf + ' ' + timeLabel(snapshots[0], format) : copy.countsUnavailable;
 
   if (!registries.length) return <p className={styles.empty}>{copy.noRegistry}</p>;
   return (
     <>
       <dl className={styles.supplyTotals}>
+        <Stat label={copy.totalRegistries} value={supplyRegistryDisplayCount} format={format} />
         {registryMetrics.map((key) => (
-          <Stat key={key} label={labels[key]} value={totalFor(registries, key)} format={format} mobileCompact />
+          <Stat key={key} label={labels[key]} value={totalFor(registries, key)} format={format} compact />
         ))}
       </dl>
+      <p className={styles.caption}>{copy.featuredTotals}</p>
 
       <div className={styles.compareHeader}>
-        <h3>{copy.registries}<span>{registries.length}</span></h3>
+        <h3>{copy.featuredRegistries}<span>{format.number.format(registries.length)}</span></h3>
         <div className={styles.segmented} role="group" aria-label={copy.metricSelector}>
           {registryMetrics.map((key) => (
             <button key={key} type="button" aria-pressed={metric === key} onClick={() => setMetric(key)}>
@@ -230,7 +235,6 @@ function Supply({ registries, copy, format }: { registries: Registry[]; copy: Co
           );
         })}
       </ul>
-      <p className={styles.caption}>{countsTime}</p>
     </>
   );
 }
@@ -249,11 +253,11 @@ function HuggingFace({ registry, displayModelCount, copy, format }: {
       <div className={styles.modelContent}>
         <div className={styles.headlineNumber}>
           <span className={styles.measure}>{collected ? copy.models : copy.displayModels}</span>
-          <strong><NumberValue value={counts.packages_count} format={format} /></strong>
+          <strong><NumberValue value={counts.packages_count} format={format} compact /></strong>
         </div>
         <dl className={styles.modelStats}>
-          <Stat label={copy.modelVersions} value={counts.versions_count} format={format} mobileCompact />
-          <Stat label={copy.dependencies} value={counts.dependencies_count} format={format} mobileCompact />
+          <Stat label={copy.modelVersions} value={counts.versions_count} format={format} compact />
+          <Stat label={copy.modelDerivations} value={counts.dependencies_count} format={format} compact />
         </dl>
         <dl className={styles.modelTimes}>
           <div><dt>{copy.published}</dt><dd>{timeLabel(registry.latest_version_published_utc, format)}</dd></div>
