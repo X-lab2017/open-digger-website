@@ -1,5 +1,7 @@
 import Layout from '@theme/Layout';
 import BrowserOnly from '@docusaurus/BrowserOnly';
+import { Redirect, useLocation } from '@docusaurus/router';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useEffect, useRef } from 'react';
 
 import { COMMUNITY_OPENRANK_LEADERBOARDS_URL_PATH } from '../../../constants';
@@ -43,8 +45,16 @@ function CommunityOpenRankLeaderboards({ location }): JSX.Element {
   );
 }
 
-export default function BrowserOnlyComponent() {
-  // to use the window object, we need to use BrowserOnly
+export default function LeaderboardLink() {
+  const { search } = useLocation();
+  const statusUrl = useBaseUrl('/data-status/');
+  const params = new URLSearchParams(search);
+
+  // Shared links with a selected organization or project still address that ranking.
+  if (!params.has('organization') && !params.has('project')) {
+    return <Redirect to={statusUrl} />;
+  }
+
   return (
     <BrowserOnly>
       {() => {

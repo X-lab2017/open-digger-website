@@ -136,8 +136,8 @@ const config: Config = {
           //   position: 'left',
           // },
           {
-            to: '/community-openrank-leaderboards',
-            label: 'community_openrank_leaderboard',
+            to: '/data-status/',
+            label: 'data_status',
             position: 'left'
           },
           {
