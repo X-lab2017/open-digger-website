@@ -22,8 +22,9 @@
   --banner-height: 40px;
 }
 
-[data-theme='dark'] {
+html[data-theme='dark'] {
   --ifm-background-color: var(--od-canvas);
+  background-color: var(--ifm-background-color);
   --ifm-background-surface-color: var(--od-surface);
   --ifm-color-primary: #83e8d5;
   --ifm-color-primary-dark: #65d9c5;
@@ -62,6 +63,16 @@
 
 html[data-theme='dark'] body {
   background: radial-gradient(ellipse 900px 500px at 65% 0, #142139, transparent 76%), var(--od-canvas);
+}
+
+html[data-theme='dark'].blog-wrapper {
+  --ifm-background-color: var(--od-inset);
+  background-image: radial-gradient(ellipse 1080px 640px at 65% 0, #14243b, transparent 86%);
+  background-attachment: fixed;
+}
+
+html[data-theme='dark'].blog-wrapper body {
+  background: transparent;
 }
 
 html[data-theme='dark'] .navbar {
