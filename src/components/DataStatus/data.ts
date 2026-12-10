@@ -13,10 +13,13 @@ export type Registry = RegistryCounts & {
   packages_count_source?: string;
 };
 
+export const codePlatforms = ['GitHub', 'Gitee', 'GitLab', 'AtomGit'] as const;
+export type CodePlatform = typeof codePlatforms[number];
+
 export type EventsSnapshot = {
   updated_at_utc: string;
   events_count: number;
-  events_by_platform: Record<string, number>;
+  events_by_platform: Record<CodePlatform, number>;
   analyzed_issues_count: number;
   analyzed_pull_requests_count: number;
   labels_count: number;
@@ -54,7 +57,12 @@ export function readEvents(input: unknown): EventsSnapshot {
       !eventMetrics.every((key) => isCount(input[key]))) {
     throw new Error('Invalid events snapshot');
   }
-  return input as EventsSnapshot;
+  const snapshot = input as EventsSnapshot;
+  const events_by_platform = Object.fromEntries(
+    codePlatforms.map((platform) => [platform, snapshot.events_by_platform[platform] ?? 0]),
+  ) as EventsSnapshot['events_by_platform'];
+  const events_count = Object.values(events_by_platform).reduce((total, count) => total + count, 0);
+  return { ...snapshot, events_by_platform, events_count };
 }
 
 export function readPackages(input: unknown): PackagesSnapshot {

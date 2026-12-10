@@ -3,15 +3,15 @@ import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {
-  getHuggingFaceCounts, readEvents, readPackages, registryMetrics, totalFor, useSnapshot,
-  type EventsSnapshot, type Registry, type RegistryMetric,
+  codePlatforms, getHuggingFaceCounts, readEvents, readPackages, registryMetrics, totalFor, useSnapshot,
+  type CodePlatform, type EventsSnapshot, type Registry, type RegistryMetric,
 } from './data';
 import { getCopy, type Copy } from './copy';
 import OrbitalArt from '../OrbitalArt';
 import styles from './styles.module.css';
 
-const platformColors: Record<string, string> = {
-  GitHub: '#60E4CC', Gitee: '#9585FF', GitLab: '#FFA977', AtomGit: '#66AFFF', Other: '#8191B0',
+const platformColors: Record<CodePlatform, string> = {
+  GitHub: '#60E4CC', Gitee: '#9585FF', GitLab: '#FFA977', AtomGit: '#66AFFF',
 };
 
 const registryNames: Record<string, string> = {
@@ -114,14 +114,15 @@ function Stat({ label, value, format, mobileCompact = false }: {
 }
 
 function Events({ data, copy, format }: { data: EventsSnapshot; copy: Copy; format: Formatters }) {
-  const platforms = Object.entries(data.events_by_platform).sort((a, b) => b[1] - a[1]);
-  const total = platforms.reduce((sum, [, count]) => sum + count, 0);
+  const platforms = codePlatforms.map((name) => [name, data.events_by_platform[name]] as const)
+    .sort((a, b) => b[1] - a[1]);
+  const total = data.events_count;
   let end = 0;
   const slices = total
     ? platforms.map(([name, count]) => {
       const start = end;
       end += 100 * count / total;
-      return `${platformColors[name] ?? platformColors.Other} ${start}% ${end}%`;
+      return `${platformColors[name]} ${start}% ${end}%`;
     })
     : [];
 
@@ -147,8 +148,8 @@ function Events({ data, copy, format }: { data: EventsSnapshot; copy: Copy; form
             return (
               <li key={name}>
                 <span className={styles.platformName}>
-                  <i style={{ background: platformColors[name] ?? platformColors.Other }} aria-hidden="true" />
-                  {name === 'Other' ? copy.other : name}
+                  <i style={{ background: platformColors[name] }} aria-hidden="true" />
+                  {name}
                 </span>
                 <span className={styles.platformCount}>{format.number.format(count)}</span>
                 <span className={styles.share}>{share > 0 && share < 0.0001 ? '<0.01%' : format.percent.format(share)}</span>
