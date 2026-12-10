@@ -3,8 +3,8 @@ import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {
-  codePlatforms, getHuggingFaceCounts, platformLogoPaths, readEvents, readPackages, registryMetrics, totalFor, useSnapshot,
-  type CodePlatform, type EventsSnapshot, type Registry, type RegistryMetric,
+  codePlatforms, getHuggingFaceCounts, platformLogoPaths, readEvents, readPackages, registryMetrics, useSnapshot,
+  type CodePlatform, type EventsSnapshot, type Registry, type RegistryMetric, type SupplyTotals,
 } from './data';
 import { getCopy, type Copy } from './copy';
 import OrbitalArt from '../OrbitalArt';
@@ -183,7 +183,12 @@ function Events({ data, copy, format, oss }: {
   );
 }
 
-function Supply({ registries, copy, format }: { registries: Registry[]; copy: Copy; format: Formatters }) {
+function Supply({ registries, totals, copy, format }: {
+  registries: Registry[];
+  totals?: SupplyTotals;
+  copy: Copy;
+  format: Formatters;
+}) {
   const [metric, setMetric] = useState<RegistryMetric>('packages_count');
   const labels: Record<RegistryMetric, string> = {
     packages_count: copy.packages,
@@ -199,10 +204,9 @@ function Supply({ registries, copy, format }: { registries: Registry[]; copy: Co
       <dl className={styles.supplyTotals}>
         <Stat label={copy.totalRegistries} value={supplyRegistryDisplayCount} format={format} />
         {registryMetrics.map((key) => (
-          <Stat key={key} label={labels[key]} value={totalFor(registries, key)} format={format} compact />
+          <Stat key={key} label={labels[key]} value={totals?.[key]} format={format} compact />
         ))}
       </dl>
-      <p className={styles.caption}>{copy.featuredTotals}</p>
 
       <div className={styles.compareHeader}>
         <h3>{copy.featuredRegistries}<span>{format.number.format(registries.length)}</span></h3>
@@ -328,7 +332,7 @@ export default function DataStatusPage() {
             </section>
             <section className={`${styles.panel} ${styles.supplyPanel}`} id="supply-chain" aria-labelledby="supply-chain-title">
               <PanelHeading id="supply-chain-title" title={copy.supply} icon="◇" meta={packagesMeta} />
-              {packages.data ? <Supply registries={supply} copy={copy} format={format} /> :
+              {packages.data ? <Supply registries={supply} totals={packages.data.totals} copy={copy} format={format} /> :
                 <EmptyState failed={packages.failed} copy={copy} retry={refreshData} />}
             </section>
             <section className={`${styles.panel} ${styles.modelsPanel}`} id="hugging-face" aria-labelledby="hugging-face-title">

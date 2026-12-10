@@ -6,7 +6,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import HomepageFeatures from '../components/HomepageFeatures';
 import { getHomeCopy, type HomeCopy } from '../components/HomepageFeatures/content';
 import OrbitalArt from '../components/OrbitalArt';
-import { getHuggingFaceCounts, platformLogoPaths, readEvents, readPackages, totalFor, useSnapshot } from '../components/DataStatus/data';
+import { getHuggingFaceCounts, platformLogoPaths, readEvents, readPackages, useSnapshot } from '../components/DataStatus/data';
 import styles from './index.module.css';
 
 function HomepageHeader({ copy }: { copy: HomeCopy }) {
@@ -58,7 +58,7 @@ function Overview({ copy, locale, source, huggingFaceDisplayModelCount }: {
   const events = useSnapshot(new URL('status/events.json', source).href, readEvents, 0);
   const packages = useSnapshot(new URL('status/packages.json', source).href, readPackages, 0);
   const registries = packages.data?.registries ?? [];
-  const supply = totalFor(registries.filter((row) => row.ecosystem !== 'huggingface'), 'packages_count');
+  const supply = packages.data?.totals?.packages_count;
   const huggingFace = registries.find((row) => row.ecosystem === 'huggingface');
   const models = huggingFace && getHuggingFaceCounts(huggingFace, huggingFaceDisplayModelCount).packages_count;
   const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 2 });
