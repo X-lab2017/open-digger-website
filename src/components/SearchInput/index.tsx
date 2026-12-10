@@ -12,26 +12,35 @@ const selectStyles = width => ({
     margin: '0px 10px 0px 0px',
     width,
   }),
-  control: (provided) => ({
+  control: (provided, state) => ({
     ...provided,
     height: '100%',
+    backgroundColor: 'var(--od-inset)',
+    borderColor: state.isFocused ? 'var(--od-teal)' : 'var(--od-border)',
+    boxShadow: 'none',
+    '&:hover': { borderColor: 'var(--od-teal)' },
+  }),
+  menu: (provided) => ({
+    ...provided,
+    backgroundColor: 'var(--od-surface)',
+    border: '1px solid var(--od-border)',
   }),
   option: (provided, state) => ({
     ...provided,
-    backgroundColor: state.isSelected ? '#3366FF' : state.isFocused ? '#f0f0f0' : null,
-    color: state.isSelected ? 'white' : 'black',
+    backgroundColor: state.isSelected ? '#21424d' : state.isFocused ? 'var(--od-raised)' : 'transparent',
+    color: state.isSelected ? 'var(--od-teal)' : 'var(--od-body)',
   }),
-  singleValue: (provided) => ({
-    ...provided,
-    color: '#000',
-  }),
+  singleValue: (provided) => ({ ...provided, color: 'var(--od-ink)' }),
+  input: (provided) => ({ ...provided, color: 'var(--od-ink)' }),
+  placeholder: (provided) => ({ ...provided, color: 'var(--od-muted)' }),
+  indicatorSeparator: (provided) => ({ ...provided, backgroundColor: 'var(--od-border)' }),
 });
 
 const submitStyles = {
   padding: '0px 15px 0px 15px',
   borderRadius: '5px',
-  background: '#3366FF',
-  color: 'white',
+  background: 'var(--od-teal)',
+  color: '#0c2b34',
   border: 'none',
   height: '50px',
 };

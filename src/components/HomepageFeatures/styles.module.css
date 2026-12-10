@@ -1,11 +1,67 @@
-.features {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
+.section + .section { margin-top: 32px; }
+
+.section h2 {
+  color: var(--od-ink);
+  margin: 0 0 14px;
+  font-size: clamp(1.17rem, 2.3vw, 1.55rem);
+  letter-spacing: -.025em;
 }
 
-.featureSvg {
-  height: 200px;
-  width: 200px;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.card {
+  --card-highlight: var(--od-teal);
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  min-height: 120px;
+  padding: 18px 32px 18px 17px;
+  border-radius: 13px;
+  border: 1px solid var(--od-border);
+  background: var(--od-surface);
+  color: var(--od-body);
+  text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.card:nth-child(2) { --card-highlight: var(--od-violet); }
+.card:nth-child(3) { --card-highlight: var(--od-gold); }
+
+.card:hover {
+  border-color: var(--card-highlight);
+  background: var(--od-raised);
+  color: var(--od-ink);
+  text-decoration: none;
+}
+
+.mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--card-highlight), transparent 62%);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--card-highlight) 13%, var(--od-inset));
+  color: var(--card-highlight);
+  font: 700 .86rem/1 var(--od-mono);
+}
+
+.resourceText h3 { margin: 0 0 6px; color: var(--od-ink); font-size: 1rem; }
+.resourceText p { margin: 0; color: var(--od-muted); font-size: .8rem; line-height: 1.66; }
+.arrow { position: absolute; top: 14px; right: 13px; color: var(--card-highlight); }
+
+@media (max-width: 740px) {
+  .cards { grid-template-columns: 1fr; gap: 8px; }
+  .card { min-height: 0; padding-block: 12px; }
+  .section + .section { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
 }

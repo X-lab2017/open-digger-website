@@ -326,7 +326,6 @@ OpenDigger 实现的所有指标对所有人开放使用, OpenDigger 的静态�
 
 - [CNCF DevStats](https://devstats.cncf.io/) 为 CNCF 项目提供开发活动仪表盘，支持导入 [OpenDigger GitHub 事件归档](./data-sources/github.md#opendigger-github-事件归档)。
 - [OpenShare](https://open-share.com/) 的 Insight 数据洞察模块使用 OpenDigger 指标和榜单数据，展示开源项目与开发者的活动情况。
-- [OpenLeaderboard](https://open-leaderboard.x-lab.info/)：带有标签数据的开源项目、开发者、企业等排行榜
 - [HyperCRX](https://github.com/hypertrons/hypertrons-crx)：对查看 GitHub 用户和仓库有帮助的浏览器插件，对应[论文](https://dl.acm.org/doi/10.1145/3643916.3644440)
 - [OpenGalaxy](https://open-galaxy.x-lab.info/)：开源全景星系项目，对应[论文](https://dl.acm.org/doi/10.1145/3643916.3644441)
 - [中国开源码力榜](https://opensource.win/)：与[思否](https://segmentfault.com/)合作发布的 GitHub 中国开发者排行榜

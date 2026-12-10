@@ -1,49 +1,100 @@
-import React, { useRef } from 'react';
-import clsx from 'clsx';
+import { useRef, useState } from 'react';
+import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import HomepageFeatures from '../components/HomepageFeatures';
-import Layout from '@theme/Layout';
-import Translate, { translate } from '@docusaurus/Translate';
-
+import { getHomeCopy, type HomeCopy } from '../components/HomepageFeatures/content';
+import OrbitalArt from '../components/OrbitalArt';
+import { readEvents, readPackages, totalFor, useSnapshot } from '../components/DataStatus/data';
 import styles from './index.module.css';
-import Link from '@docusaurus/Link';
 
-function HomepageHeader() {
+function HomepageHeader({ copy }: { copy: HomeCopy }) {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const audioSrc = useBaseUrl('/audio/intro_en.mp3');
+  const [playing, setPlaying] = useState(false);
 
-  const handleAudioPlay = () => {
-    if (audioRef.current) {
-      audioRef.current.play();
+  async function toggleAudio() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      return;
     }
-  };
+    try {
+      await audio.play();
+    } catch {
+      setPlaying(false);
+    }
+  }
 
   return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
-      <div className="container">
-        <img src="img/logo/logo-black-blue-combination-horizontal.png" alt="Logo" /> {/* 插入图片 */}
-        <p className="hero__subtitle">{translate({ id: 'homepage.tagLine' })}</p>
-        <div className={styles.buttons} onClick={handleAudioPlay}>
-          <Link
-            className="button button--secondary button--lg"
-            onClick={handleAudioPlay}>
-            <Translate id="homepage.getStarted" />
-          </Link>
-          <audio ref={audioRef} src="audio/intro_en.mp3" />
+    <header className={styles.hero}>
+      <div className={styles.heroText}>
+        <p className={styles.brand}><span aria-hidden="true" />OpenDigger</p>
+        <h1>{copy.title}</h1>
+        <p className={styles.intro}>{copy.intro}</p>
+        <div className={styles.actions}>
+          <Link className={styles.primary} to="/data-status/">{copy.dataStatus}<span aria-hidden="true">↗</span></Link>
+          <Link className={styles.secondary} to="/docs/user-docs/intro">{copy.documentation}<span aria-hidden="true">→</span></Link>
         </div>
+        <button type="button" className={styles.audio} onClick={toggleAudio}>
+          <span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>{playing ? copy.pause : copy.play}
+        </button>
+        <audio ref={audioRef} src={audioSrc} preload="none" onPlay={() => setPlaying(true)}
+               onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
       </div>
+      <OrbitalArt className={styles.art} />
     </header>
   );
 }
 
-export default (): JSX.Element => {
-  const { siteConfig } = useDocusaurusContext();
+function Overview({ copy, locale, source }: { copy: HomeCopy; locale: string; source: string }) {
+  const events = useSnapshot(new URL('status/events.json', source).href, readEvents, 0);
+  const packages = useSnapshot(new URL('status/packages.json', source).href, readPackages, 0);
+  const registries = packages.data?.registries ?? [];
+  const supply = totalFor(registries.filter((row) => row.ecosystem !== 'huggingface'), 'packages_count');
+  const models = registries.find((row) => row.ecosystem === 'huggingface')?.packages_count;
+  const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 2 });
+  const exact = new Intl.NumberFormat(locale);
+  const entries = [
+    { id: 'code-platforms', label: copy.events, value: events.data?.events_count, busy: events.busy },
+    { id: 'supply-chain', label: copy.packages, value: supply, busy: packages.busy },
+    { id: 'hugging-face', label: copy.models, value: models, busy: packages.busy },
+  ];
+
   return (
-    <Layout
-      title={`${siteConfig.title}`}
-      description="OpenDigger, OpenRank, Open source">
-      <HomepageHeader />
-      <main>
-        <HomepageFeatures />
+    <section className={styles.overview} aria-labelledby="home-data-overview">
+      <h2 id="home-data-overview">{copy.overview}</h2>
+      <div className={styles.metrics}>
+        {entries.map(({ id, label, value, busy }) => (
+          <Link key={id} className={styles.metric} to={`/data-status/#${id}`}>
+            <span className={styles.metricLabel}><i aria-hidden="true" />{label}</span>
+            <strong title={value == null ? undefined : exact.format(value)}
+                    aria-label={value == null ? (busy ? copy.loading : copy.unavailable) : exact.format(value)}>
+              {value == null ? '—' : compact.format(value)}
+            </strong>
+            <span className={styles.metricArrow} aria-hidden="true">↗</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function HomePage() {
+  const { siteConfig, i18n } = useDocusaurusContext();
+  const copy = getHomeCopy(i18n.currentLocale);
+  const locale = i18n.currentLocale === 'en' ? 'en-GB' : 'zh-CN';
+
+  return (
+    <Layout title={copy.title} description={copy.intro}>
+      <main className={styles.home}>
+        <div className={styles.wrap}>
+          <HomepageHeader copy={copy} />
+          <Overview copy={copy} locale={locale} source={siteConfig.customFields.ossBaseUrl as string} />
+          <HomepageFeatures copy={copy} />
+        </div>
       </main>
     </Layout>
   );

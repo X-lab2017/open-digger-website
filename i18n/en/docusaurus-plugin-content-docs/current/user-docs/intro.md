@@ -331,7 +331,6 @@ These applications and reports use metrics or event data from OpenDigger.
 
 - [CNCF DevStats](https://devstats.cncf.io/) provides development activity dashboards for CNCF projects and supports importing the [OpenDigger GitHub Events Archive](./data-sources/github.md#opendigger-github-events-archive).
 - [OpenShare](https://open-share.com/) uses OpenDigger metrics and leaderboard data in its Insight module to show activity for open source projects and developers.
-- [OpenLeaderboard](https://open-leaderboard.x-lab.info/): An open source leaderboard of open source world with labeled data.
 - [HyperCRX](https://github.com/hypertrons/hypertrons-crx): An open source browser extension helps to look into GitHub users and repos, corresponding [paper](https://dl.acm.org/doi/10.1145/3643916.3644440).
 - [OpenGalaxy](https://open-galaxy.x-lab.info/): An open source galaxy application, corresponding [paper](https://dl.acm.org/doi/10.1145/3643916.3644441).
 - [Hacking Force China](https://opensource.win/): A ranking list of Chinese developers on GitHub cooperate with [SegmentFault](https://segmentfault.com/).

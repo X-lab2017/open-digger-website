@@ -1,11 +1,13 @@
 import React, { type CSSProperties, type ReactNode, useState } from 'react';
 import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {
   readEvents, readPackages, registryMetrics, totalFor, useSnapshot,
   type EventsSnapshot, type Registry, type RegistryMetric,
 } from './data';
 import { getCopy, type Copy } from './copy';
+import OrbitalArt from '../OrbitalArt';
 import styles from './styles.module.css';
 
 const platformColors: Record<string, string> = {
@@ -21,7 +23,7 @@ function getFormatters(locale: string) {
   const number = new Intl.NumberFormat(locale);
   const short = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 2 });
   const date = new Intl.DateTimeFormat(locale, {
-    timeZone: 'Asia/Shanghai', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    timeZone: 'UTC', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   });
   const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 2 });
   return { number, short, date, percent };
@@ -30,7 +32,7 @@ function getFormatters(locale: string) {
 type Formatters = ReturnType<typeof getFormatters>;
 
 function timeLabel(value: string | null | undefined, format: Formatters) {
-  return value && Number.isFinite(Date.parse(value)) ? format.date.format(new Date(value)) : '—';
+  return value && Number.isFinite(Date.parse(value)) ? format.date.format(new Date(value)) + ' UTC' : '—';
 }
 
 function NumberValue({ value, format, compact = false }: {
@@ -52,14 +54,14 @@ function SnapshotMeta({ updated, busy, failed, copy, format }: {
 }) {
   const old = updated && Date.now() - Date.parse(updated) > 2 * 60 * 60 * 1000;
   const label = failed ? (updated ? copy.retained : copy.unavailable) :
-    updated ? (old ? copy.delayed : copy.current) : copy.retrying;
+    updated ? (old ? copy.delayed : copy.updated) : copy.retrying;
   return (
     <div className={styles.snapshot} data-state={failed || old ? 'warning' : updated ? 'ready' : 'loading'}>
       <span className={styles.snapshotState} role="status">
         <span className={styles.indicator} aria-hidden="true" />{label}
       </span>
       {updated && (
-        <time dateTime={updated} title={copy.updated + ' · ' + copy.timeZone}>
+        <time dateTime={updated} title={copy.updated}>
           {timeLabel(updated, format)}
         </time>
       )}
@@ -213,7 +215,7 @@ function Supply({ registries, copy, format }: { registries: Registry[]; copy: Co
                 <span style={{ '--bar-width': `${100 * ratio}%` } as CSSProperties} />
               </span>
               <span className={styles.registryCount}><NumberValue value={row[metric]} format={format} /></span>
-              <time dateTime={row.latest_version_published_utc ?? undefined} title={copy.published + ' · ' + copy.timeZone}>
+              <time dateTime={row.latest_version_published_utc ?? undefined} title={copy.published}>
                 {timeLabel(row.latest_version_published_utc, format)}
               </time>
             </li>
@@ -252,6 +254,8 @@ function HuggingFace({ registry, copy, format }: { registry: Registry; copy: Cop
 
 export default function DataStatusPage() {
   const { siteConfig, i18n } = useDocusaurusContext();
+  const { collectAnchor } = useBrokenLinks();
+  ['code-platforms', 'supply-chain', 'hugging-face'].forEach(collectAnchor);
   const copy = getCopy(i18n.currentLocale);
   const format = getFormatters(copy.locale);
   const oss = siteConfig.customFields.ossBaseUrl as string;
@@ -278,11 +282,7 @@ export default function DataStatusPage() {
               <p>{copy.description}</p>
               <div className={styles.cadence}>{copy.cadence}</div>
             </div>
-            <div className={styles.orbital} aria-hidden="true">
-              <i className={styles.orbitOne} /><i className={styles.orbitTwo} /><i className={styles.orbitThree} />
-              <i className={styles.core} /><i className={styles.nodeGreen} />
-              <i className={styles.nodeBlue} /><i className={styles.nodeGold} />
-            </div>
+            <OrbitalArt className={styles.orbital} />
           </header>
 
           <div className={styles.toolbar}>
@@ -316,12 +316,6 @@ export default function DataStatusPage() {
             </section>
           </div>
 
-          <div className={styles.sources}>
-            <span>{copy.feeds}</span>
-            <a href={eventsUrl}>{copy.eventsJson} <span aria-hidden="true">↗</span></a>
-            <a href={packagesUrl}>{copy.packagesJson} <span aria-hidden="true">↗</span></a>
-            <span className={styles.timeZone}>{copy.timeZone}</span>
-          </div>
         </div>
       </div>
     </Layout>
