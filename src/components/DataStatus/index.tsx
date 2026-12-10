@@ -3,7 +3,7 @@ import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {
-  codePlatforms, getHuggingFaceCounts, readEvents, readPackages, registryMetrics, totalFor, useSnapshot,
+  codePlatforms, getHuggingFaceCounts, platformLogoPaths, readEvents, readPackages, registryMetrics, totalFor, useSnapshot,
   type CodePlatform, type EventsSnapshot, type Registry, type RegistryMetric,
 } from './data';
 import { getCopy, type Copy } from './copy';
@@ -70,16 +70,16 @@ function SnapshotMeta({ updated, busy, failed, copy, format }: {
   );
 }
 
-function PanelHeading({ id, title, symbol, meta }: {
+function PanelHeading({ id, title, icon, meta }: {
   id: string;
   title: string;
-  symbol: string;
+  icon: ReactNode;
   meta: ReactNode;
 }) {
   return (
     <div className={styles.panelHeading}>
       <div className={styles.panelTitle}>
-        <span className={styles.panelIcon} aria-hidden="true">{symbol}</span>
+        <span className={styles.panelIcon} aria-hidden="true">{icon}</span>
         <h2 id={id}>{title}</h2>
       </div>
       {meta}
@@ -113,7 +113,12 @@ function Stat({ label, value, format, mobileCompact = false }: {
   );
 }
 
-function Events({ data, copy, format }: { data: EventsSnapshot; copy: Copy; format: Formatters }) {
+function Events({ data, copy, format, oss }: {
+  data: EventsSnapshot;
+  copy: Copy;
+  format: Formatters;
+  oss: string;
+}) {
   const platforms = codePlatforms.map((name) => [name, data.events_by_platform[name]] as const)
     .sort((a, b) => b[1] - a[1]);
   const total = data.events_count;
@@ -149,6 +154,8 @@ function Events({ data, copy, format }: { data: EventsSnapshot; copy: Copy; form
               <li key={name}>
                 <span className={styles.platformName}>
                   <i style={{ background: platformColors[name] }} aria-hidden="true" />
+                  <img className={styles.platformLogo} src={new URL(platformLogoPaths[name], oss).href}
+                       width={18} height={18} alt="" decoding="async" />
                   {name}
                 </span>
                 <span className={styles.platformCount}>{format.number.format(count)}</span>
@@ -245,8 +252,8 @@ function HuggingFace({ registry, displayModelCount, copy, format }: {
           <strong><NumberValue value={counts.packages_count} format={format} /></strong>
         </div>
         <dl className={styles.modelStats}>
-          <Stat label={copy.modelVersions} value={counts.versions_count} format={format} />
-          <Stat label={copy.dependencies} value={counts.dependencies_count} format={format} />
+          <Stat label={copy.modelVersions} value={counts.versions_count} format={format} mobileCompact />
+          <Stat label={copy.dependencies} value={counts.dependencies_count} format={format} mobileCompact />
         </dl>
         <dl className={styles.modelTimes}>
           <div><dt>{copy.published}</dt><dd>{timeLabel(registry.latest_version_published_utc, format)}</dd></div>
@@ -311,17 +318,20 @@ export default function DataStatusPage() {
 
           <div className={styles.panels}>
             <section className={styles.panel} id="code-platforms" aria-labelledby="code-platforms-title">
-              <PanelHeading id="code-platforms-title" title={copy.events} symbol="〉_" meta={eventsMeta} />
-              {events.data ? <Events data={events.data} copy={copy} format={format} /> :
+              <PanelHeading id="code-platforms-title" title={copy.events} icon="〉_" meta={eventsMeta} />
+              {events.data ? <Events data={events.data} copy={copy} format={format} oss={oss} /> :
                 <EmptyState failed={events.failed} copy={copy} retry={refreshData} />}
             </section>
             <section className={`${styles.panel} ${styles.supplyPanel}`} id="supply-chain" aria-labelledby="supply-chain-title">
-              <PanelHeading id="supply-chain-title" title={copy.supply} symbol="◇" meta={packagesMeta} />
+              <PanelHeading id="supply-chain-title" title={copy.supply} icon="◇" meta={packagesMeta} />
               {packages.data ? <Supply registries={supply} copy={copy} format={format} /> :
                 <EmptyState failed={packages.failed} copy={copy} retry={refreshData} />}
             </section>
             <section className={`${styles.panel} ${styles.modelsPanel}`} id="hugging-face" aria-labelledby="hugging-face-title">
-              <PanelHeading id="hugging-face-title" title={copy.huggingFace} symbol="✧" meta={packagesMeta} />
+              <PanelHeading id="hugging-face-title" title={copy.huggingFace} meta={packagesMeta} icon={
+                <img className={styles.huggingFaceLogo} src={new URL(platformLogoPaths.HuggingFace, oss).href}
+                     width={25} height={25} alt="" decoding="async" />
+              } />
               {huggingFace ? <HuggingFace registry={huggingFace} displayModelCount={huggingFaceDisplayModelCount} copy={copy} format={format} /> :
                 packages.data ? <p className={styles.empty}>{copy.noRegistry}</p> :
                   <EmptyState failed={packages.failed} copy={copy} retry={refreshData} />}

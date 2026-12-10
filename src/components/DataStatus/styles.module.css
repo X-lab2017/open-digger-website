@@ -321,6 +321,20 @@
 
 .platformList li:last-child { border-bottom: 0; }
 .platformName { display: flex; align-items: center; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+.platformLogo {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+.huggingFaceLogo {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
 .platformCount, .share, .registryCount, .registryList time { font-family: var(--mono); text-align: right; }
 .share { color: var(--muted); font-size: .71rem; }
 
@@ -509,6 +523,9 @@
   .donut { width: 82px; padding: 8px; }
   .donut > div { font-size: .62rem; }
   .platformList li { gap: 4px; font-size: .67rem; }
+  .platformName { gap: 4px; }
+  .platformLogo { width: 16px; height: 16px; flex-basis: 16px; }
+  .huggingFaceLogo { width: 21px; height: 21px; }
   .share { font-size: .63rem; }
   .registryList li { grid-template-columns: minmax(54px, 1fr) minmax(24px, .95fr) auto minmax(93px, auto); gap: 5px; font-size: .7rem; }
   .registryList time { font-size: .61rem; }
