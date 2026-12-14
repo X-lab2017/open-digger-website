@@ -5,7 +5,7 @@ title: Introduction
 
 # OpenDigger
 
-[![apache2](https://img.shields.io/badge/license-Apache%202-blue)](https://github.com/X-lab2017/open-digger/blob/master/LICENSE) [![](https://img.shields.io/badge/Data-OpenDigger-2097FF)](https://github.com/X-lab2017/open-digger) [![Node.js CI](https://github.com/X-lab2017/open-digger/actions/workflows/node_ci.yml/badge.svg?branch=master)](https://github.com/X-lab2017/open-digger/actions/workflows/node_ci.yml)
+[![apache2](https://img.shields.io/badge/code-Apache%202-blue)](https://github.com/X-lab2017/open-digger/blob/master/LICENSE) [![Data CC0 1.0](https://img.shields.io/badge/data-CC0%201.0-2097FF)](./data-license.md) [![Node.js CI](https://github.com/X-lab2017/open-digger/actions/workflows/node_ci.yml/badge.svg?branch=master)](https://github.com/X-lab2017/open-digger/actions/workflows/node_ci.yml)
 
 OpenDigger is an open source analysis platform for all open source data initiated by [X-lab](https://x-lab.info), this project aims to combine the wisdom of global developers to jointly analyze and insight into open source related data to help everyone better understand and participate in open source.
 
@@ -15,7 +15,7 @@ All implemented metrics are open for anyone to use, the root URL of OpenDigger s
 
 Feel free to use the data to construct your own data application and you can refer OpenDigger as your data source and welcome to use the following badge in your project to show the data source.
 
-[![](https://img.shields.io/badge/Data-OpenDigger-2097FF)](https://github.com/X-lab2017/open-digger)
+[![Data: OpenDigger](https://img.shields.io/badge/Data-OpenDigger-2097FF)](https://github.com/X-lab2017/open-digger)
 
 <!-- OPENRANK -->
 <details id="elevatedbtn" open>
@@ -364,4 +364,6 @@ Welcome to join the WeChat group by scanning the QRCode and I will invite you in
 
 ## License
 
-We use [Apache-2.0 license](https://github.com/X-lab2017/open-digger/blob/master/LICENSE) for code part, please make sure abide by the licenses when using the project.
+The source code is licensed under [Apache-2.0](https://github.com/X-lab2017/open-digger/blob/master/LICENSE).
+
+OpenDigger publishes its GHArchive-format event logs and repository, user, and label metrics under [CC0 1.0 Universal](./data-license.md). Commercial use is welcome. Attribution is encouraged and optional.

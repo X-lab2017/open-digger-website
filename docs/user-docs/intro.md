@@ -1,6 +1,6 @@
 # OpenDigger 简介
 
-[![apache2](https://img.shields.io/badge/license-Apache%202-blue)](https://github.com/X-lab2017/open-digger/blob/master/LICENSE) [![](https://img.shields.io/badge/Data-OpenDigger-2097FF)](https://github.com/X-lab2017/open-digger) [![Node.js CI](https://github.com/X-lab2017/open-digger/actions/workflows/node_ci.yml/badge.svg?branch=master)](https://github.com/X-lab2017/open-digger/actions/workflows/node_ci.yml)
+[![apache2](https://img.shields.io/badge/code-Apache%202-blue)](https://github.com/X-lab2017/open-digger/blob/master/LICENSE) [![Data CC0 1.0](https://img.shields.io/badge/data-CC0%201.0-2097FF)](./data-license.md) [![Node.js CI](https://github.com/X-lab2017/open-digger/actions/workflows/node_ci.yml/badge.svg?branch=master)](https://github.com/X-lab2017/open-digger/actions/workflows/node_ci.yml)
 
 [OpenDigger](https://github.com/X-lab2017/open-digger) 是由 X-lab 发起的一个开源数据分析与指标生产开源项目，这个项目旨在凝聚全球开发者的智慧共同对开源相关数据进行分析统计，以使开发者可以更好的理解和参与开源。
 
@@ -10,7 +10,7 @@ OpenDigger 实现的所有指标对所有人开放使用, OpenDigger 的静态�
 
 您可随意使用这些数据来构建自己的数据应用程序，您可以将 OpenDigger 作为您的数据源，并且欢迎在您的项目中使用以下徽章来展示数据源。
 
-[![](https://img.shields.io/badge/Data-OpenDigger-2097FF)](https://github.com/X-lab2017/open-digger)
+[![Data: OpenDigger](https://img.shields.io/badge/Data-OpenDigger-2097FF)](https://github.com/X-lab2017/open-digger)
 
 <!-- OPENRANK -->
 <details id="elevatedbtn" open>
@@ -363,4 +363,6 @@ OpenDigger 社区也主办或参加社区间的合作活动，如竞赛或黑客
 
 ## 许可证
 
-对于代码部分，我们使用了 [Apache-2.0 许可证](https://github.com/X-lab2017/open-digger/blob/master/LICENSE)。在使用项目输出内容前请确保使用符合许可证要求。
+项目代码采用 [Apache-2.0 许可证](https://github.com/X-lab2017/open-digger/blob/master/LICENSE)。
+
+OpenDigger 发布的 GHArchive 格式事件日志和仓库、用户、标签等指标数据采用 [CC0 1.0 Universal](./data-license.md)。可自由使用，包括商用。建议注明数据来源，署名自愿。

@@ -6,6 +6,8 @@
 
 OpenDigger 通过 [GitHub 公开 Events API](https://docs.github.com/en/rest/activity/events#list-public-events) 独立采集公开事件，并在 `gharchive.open-digger.net` 托管按小时打包的归档。归档从 2026 年 9 月 6 日（UTC）起提供，无需登录即可下载。文件沿用 GHArchive 的 `YYYY-MM-DD-H.json.gz` 命名格式，已有的下载工具可以替换下载域名并沿用原路径。归档的覆盖范围取决于 GitHub API 提供的公开事件。
 
+OpenDigger 发布的事件归档采用 [CC0 1.0 Universal](../data-license.md)，可自由使用。建议注明数据来源，署名自愿。
+
 - [小时归档示例](https://gharchive.open-digger.net/2026-09-06-2.json.gz)
 - [同一小时的清单](https://gharchive.open-digger.net/2026-09-06-2.manifest.json)，包含每分钟事件数和用于校验文件的 SHA-256 校验和。
 

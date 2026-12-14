@@ -6,6 +6,8 @@
 
 OpenDigger independently collects public events from the [GitHub Events API](https://docs.github.com/en/rest/activity/events#list-public-events) and hosts hourly archives at `gharchive.open-digger.net`. Files are available starting September 6, 2026 (UTC) and can be downloaded without signing in. They follow GHArchive’s `YYYY-MM-DD-H.json.gz` naming convention, so existing downloaders can use the same paths with the OpenDigger host. Coverage depends on the public events available through GitHub’s API.
 
+OpenDigger’s event archives are available under [CC0 1.0 Universal](../data-license.md). Attribution is encouraged and optional.
+
 - [Example hourly archive](https://gharchive.open-digger.net/2026-09-06-2.json.gz)
 - [Manifest for the same hour](https://gharchive.open-digger.net/2026-09-06-2.manifest.json), with event counts per minute and a SHA-256 checksum to verify the file.
 

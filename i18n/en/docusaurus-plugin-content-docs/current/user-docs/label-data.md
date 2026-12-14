@@ -1,5 +1,7 @@
 # Label Data
 
+OpenDigger label metrics are available under [CC0 1.0 Universal](./data-license.md). Attribution is encouraged and optional.
+
 OpenDigger uses labels to associate repositories, organizations, and users on code hosting platforms with projects, companies, technology areas, and other dimensions. A repository can belong to several labels. For example, `X-lab2017/open-digger` belongs to the OpenDigger project, the X-lab and Mulan communities, and the China division. [OpenDigger repository metadata](https://oss.open-digger.cn/github/X-lab2017/open-digger/meta.json)
 
 ## Label categories
