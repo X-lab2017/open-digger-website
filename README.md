@@ -54,4 +54,4 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduc
 
 # LICENSE
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+The website code is licensed under [Apache-2.0](LICENSE). OpenDigger publishes its data under [CC0 1.0 Universal](i18n/en/docusaurus-plugin-content-docs/current/user-docs/data-license.md).

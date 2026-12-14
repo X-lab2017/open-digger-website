@@ -1,5 +1,7 @@
 # Metrics Usage Guide
 
+OpenDigger metrics are available under [CC0 1.0 Universal](../data-license.md). Attribution is encouraged and optional.
+
 ## Basic Usage
 
 All implemented metrics are open for anyone to use, the root URL of OpenDigger static data is

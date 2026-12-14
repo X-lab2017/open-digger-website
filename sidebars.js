@@ -15,6 +15,7 @@
 const sidebars = {
   userDocSidebar: [
     'user-docs/intro',
+    'user-docs/data-license',
     {
       type: 'category',
       label: 'data_sources',

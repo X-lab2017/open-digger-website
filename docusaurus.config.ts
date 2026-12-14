@@ -175,6 +175,7 @@ const config: Config = {
       },
       footer: {
         style: 'dark',
+        links: [{label: '数据许可 · CC0 1.0', to: '/docs/user-docs/data-license'}],
         copyright: `Copyright © ${new Date().getFullYear()} X-lab<br>
           <a href="https://beian.miit.gov.cn/" target="_blank">浙ICP备18048778号-4</a>`,
       },

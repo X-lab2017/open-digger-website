@@ -1,5 +1,7 @@
 # 指标使用指南
 
+OpenDigger 发布的指标数据采用 [CC0 1.0 Universal](../data-license.md)，可自由使用。建议注明数据来源，署名自愿。
+
 ## 基本使用
 
 OpenDigger 实现的所有指标对所有人开放使用，OpenDigger 的静态数据根链接为：

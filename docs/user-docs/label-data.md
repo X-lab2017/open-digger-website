@@ -1,5 +1,7 @@
 # 标签数据
 
+OpenDigger 发布的标签指标数据采用 [CC0 1.0 Universal](./data-license.md)，可自由使用。建议注明数据来源，署名自愿。
+
 OpenDigger 使用标签把代码托管平台上的仓库、组织和用户关联到项目、企业、技术领域等分析维度。一个仓库可以同时属于多个标签。例如，`X-lab2017/open-digger` 属于 OpenDigger 项目、X-lab 社区、木兰社区和中国区划标签。 [OpenDigger 仓库元数据](https://oss.open-digger.cn/github/X-lab2017/open-digger/meta.json)
 
 ## 标签分类
