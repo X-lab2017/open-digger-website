@@ -99,23 +99,6 @@
 .secondary { background: #122238; color: var(--od-ink); border-color: #49617f; }
 .secondary:hover { background: #1c344d; color: #fff; text-decoration: none; }
 
-.audio {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 14px 0 0;
-  padding: 3px 3px 3px 0;
-  border: 0;
-  background: transparent;
-  color: #afc4df;
-  cursor: pointer;
-  font: inherit;
-  font-size: .76rem;
-}
-
-.audio:hover { color: var(--od-teal); }
-.audio span { color: var(--od-teal); font: 700 .79rem/1 var(--od-mono); }
-
 .art {
   inset: 0 2.5% 0 auto;
   width: 44%;
