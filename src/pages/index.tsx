@@ -1,7 +1,5 @@
-import { useRef, useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import HomepageFeatures from '../components/HomepageFeatures';
 import { getHomeCopy, type HomeCopy } from '../components/HomepageFeatures/content';
@@ -10,24 +8,6 @@ import { getHuggingFaceCounts, platformLogoPaths, readEvents, readPackages, useS
 import styles from './index.module.css';
 
 function HomepageHeader({ copy }: { copy: HomeCopy }) {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const audioSrc = useBaseUrl('/audio/intro_en.mp3');
-  const [playing, setPlaying] = useState(false);
-
-  async function toggleAudio() {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (!audio.paused) {
-      audio.pause();
-      return;
-    }
-    try {
-      await audio.play();
-    } catch {
-      setPlaying(false);
-    }
-  }
-
   return (
     <header className={styles.hero}>
       <div className={styles.heroText}>
@@ -38,11 +18,6 @@ function HomepageHeader({ copy }: { copy: HomeCopy }) {
           <Link className={styles.primary} to="/data-status/">{copy.dataStatus}<span aria-hidden="true">↗</span></Link>
           <Link className={styles.secondary} to="/docs/user-docs/intro">{copy.documentation}<span aria-hidden="true">→</span></Link>
         </div>
-        <button type="button" className={styles.audio} onClick={toggleAudio}>
-          <span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>{playing ? copy.pause : copy.play}
-        </button>
-        <audio ref={audioRef} src={audioSrc} preload="none" onPlay={() => setPlaying(true)}
-               onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
       </div>
       <OrbitalArt className={styles.art} />
     </header>
