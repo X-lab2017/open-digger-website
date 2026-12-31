@@ -3,7 +3,7 @@ import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {
-  codePlatforms, getHuggingFaceCounts, platformLogoPaths, readEvents, readPackages, registryMetrics, useSnapshot,
+  codePlatforms, platformLogoPaths, readEvents, readPackages, registryMetrics, useSnapshot,
   type CodePlatform, type EventsSnapshot, type Registry, type RegistryMetric, type SupplyTotals,
 } from './data';
 import { getCopy, type Copy } from './copy';
@@ -243,34 +243,32 @@ function Supply({ registries, totals, copy, format }: {
   );
 }
 
-function HuggingFace({ registry, displayModelCount, copy, format }: {
+function HuggingFace({ registry, copy, format }: {
   registry: Registry;
-  displayModelCount?: number | null;
   copy: Copy;
   format: Formatters;
 }) {
-  const counts = getHuggingFaceCounts(registry, displayModelCount);
-  const collected = displayModelCount == null;
+  const liveCounter = registry.packages_count_source === 'registry_counter';
 
   return (
     <>
       <div className={styles.modelContent}>
         <div className={styles.headlineNumber}>
-          <span className={styles.measure}>{collected ? copy.models : copy.displayModels}</span>
-          <strong><NumberValue value={counts.packages_count} format={format} compact /></strong>
+          <span className={styles.measure}>{copy.models}</span>
+          <strong><NumberValue value={registry.packages_count} format={format} compact /></strong>
         </div>
         <dl className={styles.modelStats}>
-          <Stat label={copy.modelVersions} value={counts.versions_count} format={format} compact />
-          <Stat label={copy.modelDerivations} value={counts.dependencies_count} format={format} compact />
+          <Stat label={copy.modelVersions} value={registry.versions_count} format={format} compact />
+          <Stat label={copy.modelDerivations} value={registry.dependencies_count} format={format} compact />
         </dl>
         <dl className={styles.modelTimes}>
           <div><dt>{copy.published}</dt><dd>{timeLabel(registry.latest_version_published_utc, format)}</dd></div>
           <div><dt>{copy.ingested}</dt><dd>{timeLabel(registry.last_version_recorded_utc, format)}</dd></div>
         </dl>
       </div>
-      {collected && (
+      {(liveCounter || registry.counts_as_of_utc) && (
         <p className={styles.caption}>
-          {registry.packages_count_source === 'registry_counter' && <>{copy.liveCounter}{' '}</>}
+          {liveCounter && <>{copy.liveCounter}{' '}</>}
           {registry.counts_as_of_utc && <>{copy.countsAsOf} {timeLabel(registry.counts_as_of_utc, format)}</>}
         </p>
       )}
@@ -285,7 +283,6 @@ export default function DataStatusPage() {
   const copy = getCopy(i18n.currentLocale);
   const format = getFormatters(copy.locale);
   const oss = siteConfig.customFields.ossBaseUrl as string;
-  const huggingFaceDisplayModelCount = siteConfig.customFields.huggingFaceDisplayModelCount as number | null | undefined;
   const eventsUrl = new URL('status/events.json', oss).href;
   const packagesUrl = new URL('status/packages.json', oss).href;
   const [refresh, setRefresh] = useState(0);
@@ -340,7 +337,7 @@ export default function DataStatusPage() {
                 <img className={styles.huggingFaceLogo} src={new URL(platformLogoPaths.HuggingFace, oss).href}
                      width={25} height={25} alt="" decoding="async" />
               } />
-              {huggingFace ? <HuggingFace registry={huggingFace} displayModelCount={huggingFaceDisplayModelCount} copy={copy} format={format} /> :
+              {huggingFace ? <HuggingFace registry={huggingFace} copy={copy} format={format} /> :
                 packages.data ? <p className={styles.empty}>{copy.noRegistry}</p> :
                   <EmptyState failed={packages.failed} copy={copy} retry={refreshData} />}
             </section>
