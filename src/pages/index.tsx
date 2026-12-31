@@ -4,7 +4,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import HomepageFeatures from '../components/HomepageFeatures';
 import { getHomeCopy, type HomeCopy } from '../components/HomepageFeatures/content';
 import OrbitalArt from '../components/OrbitalArt';
-import { getHuggingFaceCounts, platformLogoPaths, readEvents, readPackages, useSnapshot } from '../components/DataStatus/data';
+import { platformLogoPaths, readEvents, readPackages, useSnapshot } from '../components/DataStatus/data';
 import styles from './index.module.css';
 
 function HomepageHeader({ copy }: { copy: HomeCopy }) {
@@ -24,18 +24,15 @@ function HomepageHeader({ copy }: { copy: HomeCopy }) {
   );
 }
 
-function Overview({ copy, locale, source, huggingFaceDisplayModelCount }: {
+function Overview({ copy, locale, source }: {
   copy: HomeCopy;
   locale: string;
   source: string;
-  huggingFaceDisplayModelCount?: number | null;
 }) {
   const events = useSnapshot(new URL('status/events.json', source).href, readEvents, 0);
   const packages = useSnapshot(new URL('status/packages.json', source).href, readPackages, 0);
-  const registries = packages.data?.registries ?? [];
   const supply = packages.data?.totals?.packages_count;
-  const huggingFace = registries.find((row) => row.ecosystem === 'huggingface');
-  const models = huggingFace && getHuggingFaceCounts(huggingFace, huggingFaceDisplayModelCount).packages_count;
+  const huggingFace = packages.data?.registries.find((row) => row.ecosystem === 'huggingface');
   const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 2 });
   const exact = new Intl.NumberFormat(locale);
   const entries = [
@@ -44,7 +41,7 @@ function Overview({ copy, locale, source, huggingFaceDisplayModelCount }: {
     {
       id: 'hugging-face',
       label: copy.models,
-      value: models,
+      value: huggingFace?.packages_count,
       busy: packages.busy,
       logo: new URL(platformLogoPaths.HuggingFace, source).href,
     },
@@ -83,12 +80,7 @@ export default function HomePage() {
       <main className={styles.home}>
         <div className={styles.wrap}>
           <HomepageHeader copy={copy} />
-          <Overview
-            copy={copy}
-            locale={locale}
-            source={siteConfig.customFields.ossBaseUrl as string}
-            huggingFaceDisplayModelCount={siteConfig.customFields.huggingFaceDisplayModelCount as number | null | undefined}
-          />
+          <Overview copy={copy} locale={locale} source={siteConfig.customFields.ossBaseUrl as string} />
           <HomepageFeatures copy={copy} />
         </div>
       </main>
